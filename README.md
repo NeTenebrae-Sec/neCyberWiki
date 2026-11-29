@@ -13,7 +13,7 @@ Una bitácora de aprendizaje técnico en español sobre sistemas, redes, program
 
 ### ¡Visita la web!
 
-[![🌐 Producción v1.1.4-2](https://img.shields.io/badge/%F0%9F%8C%90-Producci%C3%B3n%20v1.1.4-2-00C853?style=for-the-badge&labelColor=30363D)](https://netenebrae-sec.github.io/neCyberWiki/)
+[![Producción v1.1.4-2](https://img.shields.io/badge/Producci%C3%B3n-v1.1.4--2-00C853?style=for-the-badge&labelColor=30363D)](https://netenebrae-sec.github.io/neCyberWiki/)
 
 ## Qué encontrarás
 
