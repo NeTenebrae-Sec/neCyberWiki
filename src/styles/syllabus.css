@@ -233,6 +233,48 @@
   border-radius: var(--radius-sm);
 }
 
+/* Pulso de ruta: las lecciones que entran en la ruta brillan una vez al abrir
+   el temario. La etiqueta «Nueva» acompaña al color; nunca es solo color. */
+@keyframes ncw-route-item-glow {
+  0% {
+    background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 2px 0 0 transparent;
+  }
+}
+
+.sy-item.is-route-entering .sy-lesson {
+  animation: ncw-route-item-glow 900ms var(--ease-out) both;
+}
+
+.sy-item.is-route-entering .sy-lesson__idx {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.sy-route-flag {
+  flex-shrink: 0;
+  padding: 0.1rem 0.3rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sy-item.is-route-entering .sy-lesson {
+    animation: none;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+}
+
 .sy-lesson {
   display: flex;
   align-items: center;

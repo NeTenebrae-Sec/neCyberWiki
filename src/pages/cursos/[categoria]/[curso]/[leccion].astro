@@ -213,6 +213,7 @@ const inicioNumero = primeraLeccion
         <CourseConfig
           curso={info}
           variant="lesson"
+          fichaUrl={url}
           leccion={{
             numero: entry.data.numero,
             variante: entry.data.variante,
@@ -554,13 +555,26 @@ const inicioNumero = primeraLeccion
     }
 
     initCourseConfig((state: CourseConfigState) => {
-      // URL profunda incompatible (localStorage o deep link): la lección no
-      // pertenece a la ruta resuelta; vuelve a la ficha ("../"), que acepta
-      // cualquier configuración. También cubre toggles posteriores y eventos
-      // ncw:course-config:set que excluyan la lección actual.
-      if (rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero)) {
-        window.location.replace("../")
-        return
+      // La ruta activa puede excluir la lección actual (cambio de dificultad,
+      // entorno o arranque). No se redirige en caliente: se explica en el HUD y
+      // se ofrece la ficha con esa misma ruta por query.
+      const fueraDeRuta = Boolean(
+        rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero),
+      )
+      const aviso = document.querySelector<HTMLElement>("[data-route-outside]")
+      if (aviso) {
+        aviso.hidden = !fueraDeRuta
+        if (fueraDeRuta) {
+          const enlace = aviso.querySelector<HTMLAnchorElement>("[data-route-outside-link]")
+          if (enlace) {
+            const params = new URLSearchParams({
+              dificultad: state.config.dificultad,
+              entorno: state.config.entorno,
+              arranque: state.config.arranque,
+            })
+            enlace.setAttribute("href", `${base}?${params.toString()}`)
+          }
+        }
       }
       if (!catalogoEl) return
       const visibles = state.ruta ? state.ruta.lecciones : []
@@ -909,6 +923,134 @@ const inicioNumero = primeraLeccion
         )
       })
     }
+  </script>
+
+  <script is:inline>
+    // Pulso de ruta: un cambio en el configurador enciende la píldora tocada,
+    // barre el resumen, pulsa el FAB y deja preparadas las lecciones que entran
+    // para que brillen una vez al abrir el temario. No persiste entre recargas.
+    ;(() => {
+      const hud = document.querySelector(".course-config-lesson-hud")
+      const fab = document.getElementById("fab-temario-mobile")
+      const temario = document.getElementById("temario")
+      const status = document.querySelector("[data-route-status]")
+      const badge = document.querySelector("[data-route-fresh-badge]")
+      if (!hud) return
+
+      let prevVisibles = null
+      let prevConfig = null
+      let pending = null
+      let pulseTimer = 0
+      let replayTimer = 0
+      const itemTimers = new Map()
+
+      const clearItem = (el) => {
+        const timer = itemTimers.get(el)
+        if (timer) window.clearTimeout(timer)
+        itemTimers.delete(el)
+        el.classList.remove("is-route-entering")
+        el.querySelector(".sy-route-flag")?.remove()
+      }
+
+      const marcarEntrantes = (slugs) => {
+        for (const slug of slugs) {
+          const el = document.querySelector(`[data-lesson-item="${CSS.escape(slug)}"]`)
+          if (!el) continue
+          clearItem(el)
+          el.classList.add("is-route-entering")
+          if (!el.querySelector(".sy-route-flag")) {
+            const flag = document.createElement("span")
+            flag.className = "sy-route-flag"
+            flag.textContent = "Nueva"
+            el.querySelector(".sy-lesson")?.appendChild(flag)
+          }
+          itemTimers.set(
+            el,
+            window.setTimeout(() => clearItem(el), 1400),
+          )
+        }
+      }
+
+      // El temario es modal: el cambio ocurre con el drawer cerrado. Al abrirlo,
+      // las lecciones que entraron brillan una vez y el recuerdo se consume.
+      const reproducirPendiente = () => {
+        if (!pending) return
+        const slugs = pending.entran
+        pending = null
+        if (!slugs.length) return
+        window.clearTimeout(replayTimer)
+        replayTimer = window.setTimeout(() => marcarEntrantes(slugs), 40)
+      }
+
+      const pulsar = (entran, salen, config, anterior) => {
+        window.clearTimeout(pulseTimer)
+        hud.querySelectorAll(".lesson-hud__group.is-route-changed").forEach((group) => {
+          group.classList.remove("is-route-changed")
+        })
+        for (const el of [hud, fab]) {
+          if (!el) continue
+          el.classList.remove("is-route-pulse")
+          void el.offsetWidth
+          el.classList.add("is-route-pulse")
+        }
+        for (const [eje, attr] of [
+          ["dificultad", "data-config-difficulty"],
+          ["entorno", "data-config-environment"],
+          ["arranque", "data-config-boot"],
+        ]) {
+          if (anterior[eje] !== config[eje]) {
+            hud.querySelector(`[${attr}]`)?.classList.add("is-route-changed")
+          }
+        }
+        badge?.classList.add("is-visible")
+        pulseTimer = window.setTimeout(() => {
+          for (const el of [hud, fab]) el?.classList.remove("is-route-pulse")
+          hud.querySelectorAll(".lesson-hud__group.is-route-changed").forEach((group) => {
+            group.classList.remove("is-route-changed")
+          })
+          badge?.classList.remove("is-visible")
+        }, 900)
+
+        if (status) {
+          const totalEl = hud.querySelector("[data-config-total-lessons]")
+          const total = totalEl?.textContent?.trim() || ""
+          const modulos = hud.querySelector("[data-lesson-modules]")?.textContent?.trim() || ""
+          const salida = salen.length ? ` Salen ${salen.length}.` : ""
+          const entrada = entran.length ? ` Entran ${entran.length}.` : ""
+          status.textContent = `Ruta actualizada: ${total}, ${modulos}.${salida}${entrada}`
+        }
+      }
+
+      document.addEventListener("ncw:course-config", (event) => {
+        const detail = event.detail || {}
+        const visibles = Array.isArray(detail.visibles) ? detail.visibles : []
+        const config = detail.config || {}
+        if (!prevVisibles || !prevConfig) {
+          prevVisibles = visibles
+          prevConfig = config
+          return
+        }
+        const antes = new Set(prevVisibles)
+        const ahora = new Set(visibles)
+        const entran = visibles.filter((slug) => !antes.has(slug))
+        const salen = prevVisibles.filter((slug) => !ahora.has(slug))
+        const anterior = prevConfig
+        const cambio = ["dificultad", "entorno", "arranque"].some(
+          (eje) => anterior[eje] !== config[eje],
+        )
+        prevVisibles = visibles
+        prevConfig = config
+        if (!cambio) return
+        pending = { entran, salen }
+        pulsar(entran, salen, config, anterior)
+        if (temario?.classList.contains("is-open")) reproducirPendiente()
+      })
+
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return
+        if (event.target.closest("#fab-temario-mobile, #temario-open")) reproducirPendiente()
+      })
+    })()
   </script>
 </BaseLayout>
 
@@ -1611,8 +1753,52 @@ const inicioNumero = primeraLeccion
     right: 1.5rem;
   }
 
-  /* Desktop: el índice es una pestaña pegada al borde izquierdo. El transform
-     vertical queda fijo en todos los estados; la expansión se hace con padding. */
+  /* Desktop: el índice queda como pestaña vertical al borde izquierdo y mantiene
+     el transform al expandirse; el FAB del temario es solo móvil. */
+  /* Pulso de ruta: el FAB avisa de que el temario cambió y el contador cruza
+     al nuevo total. La animación termina en la sombra base del FAB. */
+  @keyframes ncw-fab-pulse {
+    0% {
+      box-shadow:
+        0 0 0 1px var(--accent),
+        0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+    }
+    100% {
+      box-shadow: var(--shadow-paper, 0 2px 8px rgba(0, 0, 0, 0.12));
+    }
+  }
+
+  @keyframes ncw-count-pulse {
+    0% {
+      opacity: 0.2;
+      transform: translateY(-2px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .fab.is-route-pulse {
+    animation: ncw-fab-pulse 800ms var(--ease-out) both;
+  }
+
+  .fab.is-route-pulse #fab-temario-count {
+    display: inline-block;
+    animation: ncw-count-pulse 500ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fab.is-route-pulse {
+      animation: none;
+      border-color: var(--accent);
+    }
+
+    .fab.is-route-pulse #fab-temario-count {
+      animation: none;
+    }
+  }
+
   @media (min-width: 1024px) {
     .fab-toc {
       top: 50%;
