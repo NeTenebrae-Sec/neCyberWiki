@@ -429,7 +429,14 @@ const numeroSecuencia = String(
     </>
   )}
 
-  <button type="button" class="fab fab-temario" id="fab-temario-mobile" aria-controls="temario">
+  <button
+    type="button"
+    class="fab fab-temario"
+    id="fab-temario-mobile"
+    aria-controls="temario"
+    aria-expanded="false"
+    aria-label="Abrir temario"
+  >
     <svg
       width="15"
       height="15"
@@ -445,9 +452,11 @@ const numeroSecuencia = String(
       <line x1="9" y1="13" x2="15" y2="13" />
       <line x1="9" y1="17" x2="12" y2="17" />
     </svg>
-    Temario ·{" "}
-    <span id="fab-temario-count">
-      <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
+    <span class="fab__label" aria-hidden="true">
+      Temario
+    </span>
+    <span class="fab__count" id="fab-temario-count" aria-hidden="true">
+      · <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
     </span>
   </button>
 
@@ -1355,29 +1364,69 @@ const numeroSecuencia = String(
     position: fixed;
     bottom: 1.5rem;
     z-index: var(--z-sticky);
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 0.55rem 0.85rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.95rem;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
+    text-transform: uppercase;
     line-height: 1;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--bg-raised);
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    box-shadow: var(--shadow-paper, 0 2px 8px rgba(0, 0, 0, 0.12));
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-paper);
     cursor: pointer;
+    white-space: nowrap;
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+      transform var(--dur-panel) var(--ease-out),
+      background-color var(--dur-panel) var(--ease-out),
+      border-color var(--dur-panel) var(--ease-out),
+      box-shadow var(--dur-panel) var(--ease-out);
   }
 
   .fab:hover {
     transform: translateY(-1px);
-    box-shadow: var(--shadow-raised, 0 4px 16px rgba(0, 0, 0, 0.18));
+    background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .fab:focus-visible {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .fab[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--bg-raised) 85%, var(--accent) 15%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .fab__count {
+    color: var(--ink-dim);
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fab {
+      transition: none;
+    }
+
+    .fab:hover,
+    .fab:focus-visible {
+      transform: none;
+    }
   }
 
   .fab-toc {
@@ -1405,6 +1454,7 @@ const numeroSecuencia = String(
       border-left: 0;
       border-radius: 0 0.65rem 0.65rem 0;
       color: var(--ink-dim);
+      background: var(--bg);
       box-shadow: none;
       transform: translateY(-50%);
       transition:
