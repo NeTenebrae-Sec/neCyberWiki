@@ -407,6 +407,7 @@ const numeroSecuencia = String(
         class="fab fab-toc"
         id="fab-toc"
         aria-controls="toc-drawer"
+        aria-expanded="false"
         aria-label="Abrir índice de la lección"
       >
         <svg
@@ -1387,7 +1388,8 @@ const numeroSecuencia = String(
     right: 1.5rem;
   }
 
-  /* Desktop: índice is an attached left-edge tab with vertical label; temario FAB is mobile-only */
+  /* Desktop: el índice es una pestaña pegada al borde izquierdo. El transform
+     vertical queda fijo en todos los estados; la expansión se hace con padding. */
   @media (min-width: 1024px) {
     .fab-toc {
       top: 50%;
@@ -1398,16 +1400,19 @@ const numeroSecuencia = String(
       gap: 0.45rem;
       width: auto;
       height: auto;
+      min-width: 34px;
       padding: 0.9rem 0.42rem;
       border-left: 0;
       border-radius: 0 0.65rem 0.65rem 0;
+      color: var(--ink-dim);
       box-shadow: none;
       transform: translateY(-50%);
       transition:
-        transform var(--dur-panel) var(--ease-out),
-        box-shadow var(--dur-panel) var(--ease-out),
+        padding var(--dur-panel) var(--ease-out),
         background-color var(--dur-panel) var(--ease-out),
-        border-color var(--dur-panel) var(--ease-out);
+        border-color var(--dur-panel) var(--ease-out),
+        color var(--dur-panel) var(--ease-out),
+        box-shadow var(--dur-panel) var(--ease-out);
     }
 
     .fab-toc .fab__label {
@@ -1418,11 +1423,19 @@ const numeroSecuencia = String(
     }
 
     .fab-toc:hover,
-    .fab-toc:focus-visible {
-      transform: translate(0.35rem, -50%);
+    .fab-toc:focus-visible,
+    .fab-toc[aria-expanded="true"] {
+      transform: translateY(-50%);
+      padding: 0.9rem 0.78rem 0.9rem 0.56rem;
+      color: var(--ink);
       background: color-mix(in srgb, var(--bg) 85%, var(--accent) 15%);
       border-color: var(--accent);
-      box-shadow: var(--shadow-raised, 0 4px 16px rgba(0, 0, 0, 0.18));
+      box-shadow: var(--shadow-lift);
+    }
+
+    .fab-toc:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1431,7 +1444,8 @@ const numeroSecuencia = String(
       }
 
       .fab-toc:hover,
-      .fab-toc:focus-visible {
+      .fab-toc:focus-visible,
+      .fab-toc[aria-expanded="true"] {
         transform: translateY(-50%);
       }
     }
