@@ -981,4 +981,66 @@ const leccionAttrs = leccion
   .lesson-hud__fresh.is-visible {
     opacity: 1;
   }
+
+  /* Pulso de ruta: cada cambio enciende la píldora tocada, barre el resumen y
+     pulsa el FAB. Se reinicia, no se apila; en reduced motion queda un anillo
+     estático. El color sale de currentColor, así dificultad usa --signal y el
+     resto --accent. */
+  @keyframes ncw-route-glow {
+    0% {
+      box-shadow:
+        0 0 0 1px currentColor,
+        0 0 0 4px color-mix(in srgb, currentColor 22%, transparent);
+      filter: brightness(1.16);
+    }
+    100% {
+      box-shadow: 0 0 0 1px transparent;
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes ncw-route-sweep {
+    from {
+      background-position: -120% 0;
+    }
+    to {
+      background-position: 220% 0;
+    }
+  }
+
+  .course-config-lesson-hud.is-route-pulse
+    .lesson-hud__group.is-route-changed
+    .lesson-hud__pill
+    input:checked
+    + .lesson-hud__pill-body {
+    animation: ncw-route-glow 800ms var(--ease-out) both;
+  }
+
+  .course-config-lesson-hud.is-route-pulse .lesson-hud__route {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--accent) 22%, transparent) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    animation: ncw-route-sweep 600ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .course-config-lesson-hud.is-route-pulse
+      .lesson-hud__group.is-route-changed
+      .lesson-hud__pill
+      input:checked
+      + .lesson-hud__pill-body {
+      animation: none;
+      box-shadow: 0 0 0 1px currentColor;
+    }
+
+    .course-config-lesson-hud.is-route-pulse .lesson-hud__route {
+      animation: none;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+  }
 </style>
