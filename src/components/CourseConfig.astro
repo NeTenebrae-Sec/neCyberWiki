@@ -6,9 +6,10 @@ interface Props {
   curso: Pick<CursoPublicado, "slug" | "rutas" | "progreso" | "lecciones" | "modulos" | "unidad">
   variant?: "hero" | "lesson" | "top-difficulty"
   leccion?: { numero: string; variante: string; entorno: string; arranque: string }
+  fichaUrl?: string
 }
 
-const { curso, variant = "hero", leccion } = Astro.props
+const { curso, variant = "hero", leccion, fichaUrl } = Astro.props
 const rutas = curso.rutas
 const compartirVariante = Boolean(curso.progreso?.compartirVariante)
 // Ruta por defecto (Fácil · Hardware · Solo): lo que se pinta sin JS. El
@@ -249,6 +250,18 @@ const leccionAttrs = leccion
         Ruta actualizada
       </span>
     </div>
+    {fichaUrl && (
+      <p class="lesson-hud__notice" data-route-outside hidden>
+        <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
+        <span>
+          Esta clase no está en la ruta activa.
+          <a href={fichaUrl} data-route-outside-link>
+            Ver la ficha del curso
+          </a>
+          .
+        </span>
+      </p>
+    )}
     <p class="sr-only" data-route-status role="status" aria-live="polite"></p>
   </div>
 )}
@@ -980,6 +993,33 @@ const leccionAttrs = leccion
 
   .lesson-hud__fresh.is-visible {
     opacity: 1;
+  }
+
+  /* La ruta activa puede excluir la lección actual. En vez de redirigir en
+     caliente, el HUD lo dice y ofrece la ficha con la misma ruta aplicada. */
+  .lesson-hud__notice {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--ink-dim);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .lesson-hud__notice[hidden] {
+    display: none;
+  }
+
+  .lesson-hud__notice a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* Pulso de ruta: cada cambio enciende la píldora tocada, barre el resumen y

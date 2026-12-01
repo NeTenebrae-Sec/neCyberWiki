@@ -206,6 +206,7 @@ const numeroSecuencia = String(
         <CourseConfig
           curso={info}
           variant="lesson"
+          fichaUrl={url}
           leccion={{
             numero: entry.data.numero,
             variante: entry.data.variante,
@@ -510,13 +511,26 @@ const numeroSecuencia = String(
     }
 
     initCourseConfig((state: CourseConfigState) => {
-      // URL profunda incompatible (localStorage o deep link): la lección no
-      // pertenece a la ruta resuelta; vuelve a la ficha ("../"), que acepta
-      // cualquier configuración. También cubre toggles posteriores y eventos
-      // ncw:course-config:set que excluyan la lección actual.
-      if (rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero)) {
-        window.location.replace("../")
-        return
+      // La ruta activa puede excluir la lección actual (cambio de dificultad,
+      // entorno o arranque). No se redirige en caliente: se explica en el HUD y
+      // se ofrece la ficha con esa misma ruta por query.
+      const fueraDeRuta = Boolean(
+        rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero),
+      )
+      const aviso = document.querySelector<HTMLElement>("[data-route-outside]")
+      if (aviso) {
+        aviso.hidden = !fueraDeRuta
+        if (fueraDeRuta) {
+          const enlace = aviso.querySelector<HTMLAnchorElement>("[data-route-outside-link]")
+          if (enlace) {
+            const params = new URLSearchParams({
+              dificultad: state.config.dificultad,
+              entorno: state.config.entorno,
+              arranque: state.config.arranque,
+            })
+            enlace.setAttribute("href", `${base}?${params.toString()}`)
+          }
+        }
       }
       if (!catalogoEl) return
       const visibles = state.ruta ? state.ruta.lecciones : []
