@@ -122,12 +122,22 @@ test("Arch Linux publica 22 clases adaptables: esquema, rutas y estados", async 
   const ordenes = []
   const numeros = new Set()
   const lecciones = []
+  // Solo las lecciones con video ya publicado declaran `video` y `duracion`.
+  // El resto debe seguir vacío: aquí no se inventan videos ni duraciones.
+  const videosPublicados = new Map([["1.1", "TmrI9On7cVY"]])
 
   for (const file of files) {
     const fm = await frontmatter(file)
     assert.equal(scalar(fm, "curso"), "arch-linux", `${file} no declara curso`)
-    assert.equal(scalar(fm, "video"), "", `${file} no debería prometer video`)
-    assert.equal(scalar(fm, "duracion"), "", `${file} no debería prometer duración`)
+    const videoEsperado = videosPublicados.get(scalar(fm, "numero")) ?? ""
+    assert.equal(scalar(fm, "video"), videoEsperado, `${file} declara un video no publicado`)
+    if (videoEsperado) {
+      assert.match(videoEsperado, /^[\w-]{11}$/, `${file} declara un ID de video inválido`)
+      assert.match(scalar(fm, "duracion"), /^\d+ min$/, `${file} sin duración válida`)
+      assert.match(fm, /^capitulos:\s*$/m, `${file} declara video pero no capítulos`)
+    } else {
+      assert.equal(scalar(fm, "duracion"), "", `${file} no debería prometer duración`)
+    }
     const modulo = scalar(fm, "modulo")
     assert.ok(modulos.has(modulo), `${file} usa un módulo no declarado: ${modulo}`)
     const orden = scalar(fm, "orden")
