@@ -4,6 +4,14 @@ Todos los cambios notables de este proyecto se documentan en este archivo.
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/)
 y el proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4-3] - 2026-12-13
+
+### Changed
+
+- Actualiza la lección 1.1 de «Cómo instalar Arch Linux» (`que-es-arch-linux.md`) con el contenido definitivo y corrige su frontmatter YAML.
+- Deja solo la lección 1.1 publicada; el resto de lecciones del curso Arch pasan a `en-construccion` con plantilla de construcción.
+- Ajusta el test del catálogo para reflejar el nuevo estado de publicación (1 publicada / 21 en construcción).
+
 ## [1.1.4-2] - 2026-11-27
 
 ### Added
