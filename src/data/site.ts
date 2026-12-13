@@ -9,7 +9,7 @@ export const site = {
   base: (import.meta.env as ImportMetaEnv | undefined)?.PUBLIC_NCW_BASE || "/neCyberWiki/",
   redes: {
     github: "https://github.com/NeTenebrae-Sec/neCyberWiki",
-    youtube: "https://www.youtube.com/@neteumbra",
+    youtube: "https://www.youtube.com/@netenebrae",
   },
   koFi: "https://ko-fi.com/netenebrae",
 }

@@ -9,7 +9,7 @@
 | Marca e identidad                                                 | Reservada · [`TRADEMARK.md`](TRADEMARK.md)                   |
 | Writeups sobre retos de terceros                                  | Sin licencia del proyecto · ver más abajo                    |
 
-Si reutilizas contenido, acredita «neCyberWiki — neteumbra», enlaza la web original y di si lo has modificado. El enlace a [Ko-fi](https://ko-fi.com/neteumbra) es una cortesía, no una condición.
+Si reutilizas contenido, acredita «neCyberWiki — netenebrae», enlaza la web original y di si lo has modificado. El enlace a [Ko-fi](https://ko-fi.com/netenebrae) es una cortesía, no una condición.
 
 ## Writeups de terceros
 

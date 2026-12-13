@@ -30,7 +30,7 @@ La neCyberWiki es está construyendo desde esas notas personales, con una idea c
 
 Buscamos un lugar donde cualquiera pueda encontrar una ruta para empezar, profundizar en lo que más le interesa y no sentirse solo en el proceso. **La web está mantenida al 100% con donaciones y no requiere registros**.
 
-[![Apoya el proyecto en Ko-fi](https://img.shields.io/badge/APOYA-KO--FI-FF5E5B?style=for-the-badge&labelColor=30363D&logo=ko-fi&logoColor=white)](https://ko-fi.com/neteumbra)
+[![Apoya el proyecto en Ko-fi](https://img.shields.io/badge/APOYA-KO--FI-FF5E5B?style=for-the-badge&labelColor=30363D&logo=ko-fi&logoColor=white)](https://ko-fi.com/netenebrae)
 
 
 ## Documentación y enlaces
