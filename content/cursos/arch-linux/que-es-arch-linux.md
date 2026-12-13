@@ -33,95 +33,104 @@ date: 2026-11-19
 
 ## Objetivo
 
-En esta lección no vas a escribir un solo comando. Vamos a sentarnos a charlar sobre qué es realmente Arch Linux, cuál es su historia, de dónde sale esa fama de sistema «para masoquistas» (adelanto: es fama mal entendida) y cómo se ve el resultado final del curso. Puramente conceptual: primero entiende, después teclea.
+En esta lección no vas a escribir un solo comando. Vamos a sentarnos a charlar sobre **qué es Arch Linux**, un poco de su historia, de dónde sale esa fama de sistema «para masoquistas» y cómo se ve el resultado final del curso.
 
 ## Qué es Arch Linux
 
-Lo primero que conviene soltar es la idea de que Arch es «un Linux más». Falso. Es una distribución independiente, con gestor de paquetes propio, criterios propios y una cultura propia. No hereda nada de Debian, ni de Fedora, ni de nadie: lo que ves ahí es obra de su propio equipo.
+Lo primero que conviene soltar es la idea de que Arch es «un Linux más». **Falso.** Es una **distribución independiente**, con gestor de paquetes propio, criterios propios y una cultura propia. No hereda nada de Debian, ni de Fedora, ni de nadie: todo lo que ves ahí está construido desde cero por su propio equipo, y eso marca por completo cómo funciona.
 
-El primer lanzamiento llegó en marzo de 2002. Judd Vinet, desarrollador canadiense, admiraba la simplicidad de Slackware, BSD, PLD Linux y CRUX, pero echaba en falta un manejo de dependencias decente. Su apuesta fue tomar esa base de simplicidad y construir algo más usable: un sistema ligero con su propio gestor de paquetes, pacman. La idea prendió tanto que hoy ni siquiera vive sola: proyectos como Manjaro u Omarchy existen montados sobre sus espaldas.
+El primer lanzamiento llegó en **marzo de 2002**. Judd Vinet, un desarrollador canadiense, admiraba la simplicidad de sistemas como Slackware, BSD o CRUX, pero echaba en falta un manejo de dependencias decente. Su apuesta fue tomar esa base minimalista y hacerla práctica: un sistema ligero con su propio gestor de paquetes, `pacman`. La fórmula funcionó tan bien que hoy proyectos como **Manjaro**, **CachyOS** u **Omarchy** existen montados sobre sus espaldas.
 
-¿Y qué encontrarás cuando termines la instalación? Un sistema que funciona… y punto. Sin escritorio preparado, sin cortafuegos activado, sin una montaña de programas decorativos ocupando espacio. La parte acogedora la pones tú, pieza a pieza.
+¿Y qué encontrarás cuando termines la instalación? **Un sistema base que arranca… y poco más.** Sin escritorio preparado, sin firewall activado y sin una montaña de programas ocupando espacio. La parte visual la pones tú, pieza a pieza.
 
-Compáralo con lo que ocurre con Ubuntu, Linux Mint o CachyOS: allí enciendes la máquina y todo está servido en bandeja. En Arch, en cambio, te entregan los cimientos y la caja de herramientas; la casa la diseñas y la armas tú.
-
-Esa es exactamente la raíz de la leyenda negra. No es que Arch sea cruel contigo: simplemente se despide al terminar la instalación y te deja el taller a tu cargo.
+Compáralo con Ubuntu, Linux Mint o Fedora: allí instalas el sistema y ya tienes todo servido en bandeja. En Arch, en cambio, **te entregan los cimientos y la caja de herramientas; el resto lo diseñas tú.**
 
 ## KISS: simple por dentro, no fácil por fuera
 
-Arch se guía por el principio KISS —Keep It Simple, Stupid—, y aquí suele entrar el primer malentendido: muchos asumen que habla del usuario, que instalar Arch va a ser coser y cantar. Craso error.
+Arch se guía por el principio **KISS** —*Keep It Simple, Stupid*—.
 
-KISS apunta al diseño del sistema: la meta es que internamente haya la menor cantidad de piezas superpuestas posible. Nada de servicios redundantes, nada de capas envolviendo otras capas, nada de decisiones pre-cocinadas por un tercero. La sencillez es una cualidad de la arquitectura, no un premio para quien la usa.
+KISS apunta al **diseño interno del sistema**: la meta es que haya la menor cantidad de piezas superpuestas posible. Nada de servicios redundantes, nada de capas envolviendo otras capas, nada de decisiones pre-cocinadas por un tercero. **La sencillez es una cualidad de la arquitectura, no un premio para quien la usa.**
 
-Por esa razón el instalador no te regala ni una pantalla de bloqueo, ni un filtro de red, ni un escritorio repleto. Si algo ocupa memoria en tu Arch, fue porque tú lo sentaste ahí. Al comienzo esa desnudez impresiona; con el tiempo se convierte en tu mayor ventaja: control total sobre lo que corre en tu equipo y el motivo exacto de cada pieza.
+Por esa razón el instalador no te regala ni una pantalla de bloqueo, ni un filtro de red, ni un escritorio repleto. Si algo ocupa memoria en tu Arch, fue porque tú lo sentaste ahí. Y aunque a día de hoy existe la opción de `archinstall`, al comienzo esa «desnudez» sigue impresionando a muchos novatos. Te aseguro que con el tiempo eso se convierte en tu mayor ventaja.
 
 ## Exigente, no difícil
 
-Vale una analogía. Dark Souls tiene la etiqueta de juego «difícil», pero quien lo ha jugado sabe que las reglas son transparentes: no hay trampas, no hay ayudas y cada derrota se rastrea hasta una decisión propia —menospreciaste un golpe, corriste sin mirar, insististe en algo suicida—.
+Vale una analogía. **Dark Souls** tiene la etiqueta de juego «difícil», pero quien lo ha jugado sabe que las reglas son transparentes: no hay trampas, no hay ayudas y cada derrota se rastrea hasta una decisión propia —menospreciaste un golpe, corriste sin mirar, insististe en algo suicida—.
 
-Arch es el mismo trato, en versión sistema operativo. Jamás juega sucio contra ti; eso sí, te pide que conozcas las mecánicas de lo que estás manejando. Cero botones milagrosos que resuelvan un conflicto ocultándote el problema de fondo.
+**Arch es el mismo trato, en versión sistema operativo.** Eso sí, te pide que conozcas las mecánicas de lo que estás manejando. Cero botones milagrosos que resuelvan un conflicto ocultándote el problema de fondo.
 
-## La modularidad: por qué GNU/Linux no es un bloque
+## La modularidad: tu sistema es un LEGO
 
-GNU/Linux no se comporta como un mamotreto sellado donde el software llega todo fusionado —a diferencia de cierto sistema operativo de Redmond que nos está mirando fijamente—. Cada función —conexión, sonido, vídeo, inicio de sesión, procesos en segundo plano, apariencia— es un componente separado e intercambiable. Toda distribución de GNU/Linux comparte esa naturaleza modular: nada se esconde, y el software que usas siempre es tuyo para cambiarlo.
+En Windows o macOS el sistema operativo es un paquete cerrado: el gestor de ventanas, el motor de audio o el sistema de archivos vienen «soldados» de fábrica. Pilla el concepto clave: acá nunca eliges, aceptas ciegamente que cosas como el administrador de archivos o el entorno es el que te tocó.
 
-Donde difieren es en cuánta visibilidad te dan sobre esas elecciones. Algunas distros las resuelven por ti mediante asistentes automáticos, lo cual es perfectamente legítimo: si tu prioridad es ponerte a trabajar, jugar o ver una peli sin interrogar al sistema, escoge una de esas sin remordimiento ninguno.
+GNU/Linux funciona al revés: está hecho de **piezas independientes** que se comunican entre sí. Para que tu computadora encienda, tenga internet, suene y muestre ventanas, necesitas ensamblar varias capas:
 
-Arch hace justo lo opuesto: pone todo el despiece sobre la mesa, a la vista, con el lienzo en blanco delante. Lo que primero percibes como carga extra termina siendo tu mejor escuela.
+- **Arranque:** `GRUB` o `systemd-boot` (quién despierta al sistema).
+- **Red:** `NetworkManager` o `systemd-networkd` (quién te conecta al Wi-Fi).
+- **Audio:** `PipeWire` o `PulseAudio` (quién lleva el sonido a tus auriculares).
+- **Gráficos:** `Wayland` o `Xorg` (quién dibuja los píxeles en pantalla).
+- **Escritorio:** `GNOME`, `KDE`, `Hyprland` o `BSPWM` (la interfaz que ves y tocas).
+
+Distribuciones como Ubuntu o Linux Mint ya tomaron todas esas decisiones por ti y te las entregan prefabricadas para que no te mates mucho la cabeza. Arch, en cambio, **te deja la caja vacía y la lista de piezas encima de la mesa**: tú decides qué entra y qué no. Si mañana te cansas de `GNOME` y quieres probar `BSPWM`, o quieres cambiar el gestor de arranque, quitas una pieza y pones otra sin tirar el sistema a la basura.
 
 ## Por qué Arch es bueno para aprender
 
-Tres razones concretas.
+Si quieres aprender cómo funciona Linux de verdad, Arch te obliga a quitar las rueditas de entrenamiento desde el día uno. Y eso tiene tres efectos inmediatos:
 
-**Causalidad clara.** El día que el audio se muera o el arranque se atasque, no estarás rezando ante una caja negra: sabrás por dónde tirar del hilo, porque cada componente presente pasó por tus manos.
+- **Cuando algo falla, sabes dónde mirar.** Si mañana te quedas sin audio o sin Wi-Fi, no estás frente a una caja negra misteriosa: como tú mismo instalaste `PipeWire` o `NetworkManager`, sabes exactamente qué servicio reiniciar o qué archivo revisar.
+- **No hay basura escondida en segundo plano.** En una distro prefabricada conviven decenas de demonios, paneles y asistentes que no pediste. Aquí solo corre lo que tú pusiste, así que cuando abres un registro de errores ves el problema limpio, sin ruido alrededor.
+- **Dejas de copiar y pegar comandos a ciegas.** En lugar de lanzar líneas mágicas que sacaste de un foro sin entender qué hacen, empiezas a leer la documentación, tocar archivos de configuración con criterio y resolver problemas por tu cuenta.
 
-**Registros limpios.** Al no habitar tu sistema una multitud de demonios y automatismos ajenos, cuando abras los logs verás la señal sin necesidad de peinar entre paja.
+Nadie espera que te sepas comandos de memoria. Solo hace falta aceptar una regla: **dominar tu sistema lleva tiempo, un par de tropiezos y ganas de leer.** Lo que aprendes aquí te sirve después en cualquier otro Linux.
 
-**Criterio propio.** Poco a poco dejas de copiar comandos caídos del cielo —los que suelta una IA o un foro— y pasas a interpretar logs, retocar configuraciones y fallar por tu cuenta y riesgo. Esa musculatura mental se te queda para siempre y la ejercitas igual en cualquier otra distro.
+## Rolling release: sin versiones ni fechas de caducidad
 
-Nadie te exige ser un oráculo de la terminal ni recitar flags de memoria. La única aceptación necesaria es esta: dominar un sistema es cuestión de tiempo, tropiezos y horas de lectura. Y sí: el retorno compensa con creces.
+Si te digo «instala Windows 10» o «descarga Ubuntu 24.04», entiendes al instante de qué versión hablo. En Arch **eso no existe**: no vas a encontrar un «Arch 11» ni tienes que esperar a octubre para que salga la próxima edición.
 
-## Rolling release: tu sistema vive en «hoy»
+Arch es **rolling release** (actualización continua). En lugar de congelar el sistema en una versión fija durante meses o años, aquí recibes las novedades en cuanto salen: si hoy se publica una mejora en el kernel, en `GNOME` o en tu navegador, en pocos días llega a tu computadora con una simple actualización. Da igual si instalaste Arch hace tres años: si actualizas hoy, tendrás acceso a exactamente las mismas versiones que alguien que lo instaló hace cinco minutos.
 
-Busca una versión llamada «Arch 11» y no la vas a hallar: no existe tal numeración ni fechas de lanzamiento que aguardar. Arch es rolling release, esto es, una corriente continua: al actualizar, siempre recibes lo último que llegó al repositorio. Da igual si tu instalación cumplió tres años ayer: al pasarla por la lavadora hoy, queda como nueva y flamante.
+- **La ventaja:** siempre tienes el software más reciente y nunca pasas por esas migraciones pesadas de versión donde medio sistema deja de funcionar.
+- **El precio a pagar:** brother, todo avanza rápido. Alguna actualización puntual puede romperte algo cambiando una configuración y te tocará moverle a mano (por ejemplo, revisar un archivo que cambió de sintaxis).
 
-El espejo son las ediciones LTS de Ubuntu, que clavan los paquetes en versiones concretas buscando años de estabilidad a futuro. Arch no participa de esa fiesta conservadora: apenas un paquete aparece upstream, viaja a tu equipo.
+Aunque no te miento, yo actualizo el sistema a cada rato. Puede que mi forma de ver las cosas sea errónea, pero considero que es mejor lidiar con lo que sea de una vez; total, sigue siendo aprendizaje que te llevas.
 
-El lado brillante: software fresco perpetuamente, sin ceremonias de reinstalación semestrales. El lado sombrío: alguna actualización ocasional llega con cambios que exigen adaptación por tu parte. Me ha tocado sufrir eso un par de veces en toda mi trayectoria con Arch, y ambas se arreglaron igual: leyendo las noticias oficiales y actualizando con paciencia en lugar de prisa. Tenemos una clase entera dedicada a eso (la 3.1) para practicar sin sobresaltos.
+## El ecosistema: ArchWiki y la AUR
 
-## Las dos armas secretas: ArchWiki y AUR
+Instalar Arch no significa quedarte solo frente a una pantalla negra. Tienes dos herramientas que cambian por completo la experiencia:
 
-La **ArchWiki** es, con permiso de nadie, la documentación más completa del universo Linux. Predomina el inglés, aunque existen artículos en español, y hoy día una barrera lingüística es un obstáculo menor. Regla práctica: si algo se rompe en Arch, la solución probablemente ya está redactada ahí, con precisión quirúrgica y cero rodeos: https://wiki.archlinux.org/
+- **La [ArchWiki](https://wiki.archlinux.org/):** Es la mejor documentación técnica del mundo Linux, punto. Da igual qué distro uses; cuando algo se rompe, la respuesta suele estar aquí, escrita sin relleno y directa al comando. Está principalmente en inglés, pero hoy en día eso no es excusa para no leerla.
+- **La AUR (Arch User Repository):** Si un programa no está en los repositorios oficiales, casi seguro está en la AUR. Es un catálogo gigantesco mantenido por la comunidad donde encuentras desde drivers raros hasta las últimas versiones de cualquier app. Eso sí: como cualquiera puede subir paquetes, instalar cosas de ahí sin mirar es **mala idea**. En la **lección 3.3** veremos cómo usar `paru` y cómo revisar qué estás instalando para no meter basura en tu equipo.
 
-El **Arch User Repository (AUR)** es el archivo gigante que sostiene la comunidad, lleno de paquetes imposibles de encontrar en los repos oficiales. Una joya para la compatibilidad, sí, pero no confundamos joya con objeto bendito: las puertas están abiertas a cualquiera que quiera subir algo, de modo que la última palabra sobre lo que ejecutas sigue siendo responsabilidad tuya. Le dedicamos la lección 3.3 a analizarlo junto a paru y a convertir la AUR en un territorio razonablemente seguro.
+## ¿Es Arch para ti?
 
-## ¿Para quién es Arch?
+Sé honesto contigo mismo antes de empezar. Si buscas encender la computadora y que todo funcione sin leer una sola línea de documentación, quédate en **Linux Mint**, **Fedora** o **Ubuntu**. No pasa nada, son excelentes sistemas.
 
-Para quien siente curiosidad genuina por el interior de su máquina, quien quiere dominar GNU/Linux de verdad y no por descarga de tutoriales, quien disfruta ensamblando su propio entorno. Si buscas todo resuelto y sin un solo roce de fricción, hay opciones más amables en el mercado.
+Arch es para ti si tienes curiosidad por saber qué pasa debajo, si quieres dejar de depender de tutoriales paso a paso y si disfrutas armando tu propio entorno desde cero.
 
-Y una confesión honesta: pocas satisfacciones tecnológicas superan a encender un equipo que levantaste con tus propias manos y verlo funcionando. Eso engancha.
+## El mapa del curso: qué vamos a armar
 
-## Qué vas a construir
+El objetivo de este curso no es atarte a una configuración cerrada, sino darte **las bases reales para que después puedas instalar lo que te dé la gana**. A nivel general, dejaremos montado todo lo que considero indispensable para que salgas con un sistema diario rápido, seguro y listo para usar sin dolores de cabeza:
 
-El destino final del curso es un Arch completo en todos los sentidos: operativo, blindado y agradable de usar. Eso significa un escritorio elegido por ti —GNOME si tomas la ruta Fácil, BSPWM si te vas por la Avanzada—, ZRAM en sustitución de la swap en disco, UFW protegiendo la red, DNS pública, y el dúo pacman + paru gestionando todo el software.
+- **Un entorno visual funcional (`DE` o `WM`):** Para efectos del tutorial, yo instalaré `GNOME` (un entorno de escritorio completo) en la ruta fácil y `Hyprland` (un gestor de ventanas dinámico) en la ruta difícil, pero la idea es que entiendas cómo encajan las piezas para que luego montes el que prefieras.
+- **Rendimiento, seguridad y red:** `ZRAM` para gestionar la memoria, firewall con `UFW`, DNS seguras y `pinentry` para manejar la autenticación de tu usuario sin fricciones.
+- **Gestión total de software:** `pacman` para los repositorios oficiales y `paru` para la AUR.
+- **Herramientas del día a día:** Dejaré instaladas mis utilidades básicas de uso diario para que el sistema quede realmente listo para trabajar, y de paso veas cómo se equipa un entorno desde cero.
 
-La bifurcación la eliges tú en la ficha del curso: Fácil (archinstall) o Avanzada (instalación artesanal), en máquina virtual o hierro físico, Linux en solitario o compartiendo disco con otro sistema. Según lo que marques, el temario se rearma a tu medida; las lecciones comunes quedan iguales para todos los caminos.
+## Qué necesitas traer (y qué no)
 
-Dos temas quedan fuera del programa a propósito: LUKS y Secure Boot firmado. Eso da para un curso completo aparte.
+No necesitas ser programador, ni ingeniero, ni llevar diez años usando la terminal. Solo te pido tres cosas: **ganas de leer, asumir que en algún momento algo va a fallar —el clásico de IT— y curiosidad por entender qué hace cada comando antes de darle `Enter`**.
 
-## Lo que no vas a necesitar
+Te aseguro que aquí no venimos a copiar y pegar a ciegas, ni vas a tener que pagar un «curso deluxe mega 3» para desbloquear la información que de verdad importa.
 
-Ni pedigree hacker, ni años programando, ni título universitario. Lo único innegociable son tres disposiciones: apetito por leer, tolerancia al error y ganas de comprender antes de ejecutar. Esto no es una sesión de «copia y pega sin preguntas»: cada instrucción llega con su explicación del qué y del porqué.
+---
 
-Hardware, memoria, espacio en disco, USB, copia de seguridad y conexión: el desglose completo está en la ficha del curso y en su checklist.
+## Repaso rápido antes de instalar
 
-## Comprobación
+Si puedes responder estas cuatro preguntas con tus propias palabras, estás listo para pasar a la acción:
 
-- ¿Cómo definirías el principio KISS, y a quién beneficia esa «simplicidad»?
-- ¿Qué argumentos sostienen la idea de que Arch es «exigente» en lugar de «difícil»?
-- ¿De qué manera facilita el diagnóstico de averías un sistema construido con piezas modulares?
-- ¿Qué implica que Arch sea rolling release, y qué lo separa de una LTS tipo Ubuntu?
-- ¿Qué papel cumplen ArchWiki y AUR, y qué cuidados exige descargar desde la AUR?
+1. ¿Por qué decimos que Arch es **«simple por dentro»** aunque no sea «fácil» per se?
+2. ¿Qué ventaja práctica tiene armar el sistema por piezas (**modularidad**) cuando ocurre un fallo?
+3. ¿Qué significa que Arch sea **rolling release** frente a una distro con versiones fijas como Ubuntu?
+4. ¿Para qué sirven la **ArchWiki** y la **AUR**, y qué precaución hay que tener con esta última?
 
-Con la teoría aterrizada, toca acción: en la **lección 1.2** descargamos la ISO desde el sitio oficial y verificamos su integridad antes de preparar el medio de instalación.
-
+Con las reglas del juego claras, vamos a la **lección 1.2**: descargaremos la ISO oficial y verificaremos que no esté corrupta antes de preparar nuestro USB.
