@@ -173,6 +173,8 @@ const fichaDefecto = fichaDeRuta(CONFIG_POR_DEFECTO)
             aria-labelledby="course-ficha-title"
             data-ficha-adaptable
             data-ficha-total={info.lecciones.length}
+            data-ficha-videos={info.videos}
+            data-ficha-pendiente={videosEnPreparacion ? "true" : "false"}
           >
             <div class="ficha-hud__head">
               <div class="ficha-hud__title-wrap">
@@ -267,7 +269,13 @@ const fichaDefecto = fichaDeRuta(CONFIG_POR_DEFECTO)
             <div class="course-aside__block">
               <p class="course-aside__label">Formato</p>
               <p class="course-aside__text">
-                {videosEnPreparacion ? (
+                {info.videos > 0 ? (
+                  <>
+                    {totalDefecto} {unidad} en {info.modulos.length} módulos, con guía escrita,
+                    comandos y explicación del razonamiento. Video en {info.videos} de{" "}
+                    {info.lecciones.length} lecciones.
+                  </>
+                ) : videosEnPreparacion ? (
                   <>
                     <span data-course-aside-total data-unidad={unidad}>
                       {totalDefecto} {unidad} en tu ruta
@@ -322,7 +330,11 @@ const fichaDefecto = fichaDeRuta(CONFIG_POR_DEFECTO)
           <span data-course-total data-unidad={unidad}>
             {totalDefecto} {unidad}
           </span>
-          {videosEnPreparacion ? " · videos en preparación" : " · guía escrita"}
+          {info.videos > 0
+            ? ` · video en ${info.videos} de ${info.lecciones.length}`
+            : videosEnPreparacion
+              ? " · videos en preparación"
+              : " · guía escrita"}
         </span>
       </div>
 
@@ -437,7 +449,10 @@ const fichaDefecto = fichaDeRuta(CONFIG_POR_DEFECTO)
         pintarLista(ficha.querySelector("[data-ficha-sabes]"), copy.sabes)
         const formato = ficha.querySelector<HTMLElement>("[data-ficha-formato]")
         const totalCurso = Number(ficha.getAttribute("data-ficha-total") || 0)
-        if (formato) formato.textContent = formatoDeRuta(state.visibles.length, totalCurso)
+        const videos = Number(ficha.getAttribute("data-ficha-videos") || 0)
+        const pendiente = ficha.getAttribute("data-ficha-pendiente") === "true"
+        if (formato)
+          formato.textContent = formatoDeRuta(state.visibles.length, totalCurso, videos, pendiente)
 
         const badge = ficha.querySelector<HTMLElement>("[data-ficha-route-badge]")
         if (badge) {

@@ -71,9 +71,6 @@ const next = idx >= 0 && idx < leccionesDefecto.length - 1 ? leccionesDefecto[id
 const currentModule = info.modulos.find((modulo) =>
   modulo.lecciones.some((item) => item.slug === leccionKey),
 )
-const currentSub = currentModule?.submodulos?.find((sub) =>
-  sub.lecciones.some((item) => item.slug === leccionKey),
-)
 const numeroModulo = String(currentModule ? info.modulos.indexOf(currentModule) + 1 : 1).padStart(
   2,
   "0",
@@ -246,7 +243,7 @@ const inicioNumero = primeraLeccion
         <div class="lesson-guide__head" data-pagefind-ignore="all">
           <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
           <h2 id="guia-title">Guía escrita de la lección</h2>
-          <span class="meta">Comandos y notas</span>
+          <span class="meta">notas de estudio</span>
         </div>
         <div class="leccion">
           <Content />
