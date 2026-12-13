@@ -37,7 +37,7 @@ Al reutilizar material del proyecto, se espera que:
 1. Enlaces a la web original: `https://netenebrae-sec.github.io/neCyberWiki/`.
 2. Indiques la licencia (GPL-3.0-or-later para código, CC BY-NC-SA 4.0 para contenido).
 3. Señales las modificaciones, si las hubo.
-4. Como cortesía, no obligación, enlaces visibles a <https://ko-fi.com/neteumbra>.
+4. Como cortesía, no obligación, enlaces visibles a <https://ko-fi.com/netenebrae>.
 
 ## Proceso de revisión
 

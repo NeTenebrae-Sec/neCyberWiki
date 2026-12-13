@@ -35,13 +35,7 @@ const banditRedirects = Object.fromEntries([
   ]),
 ])
 
-const blogRedirects = Object.fromEntries([
-  ["/blog", `${base}bitacora/`],
-  [
-    "/blog/2026-11-09-arch-no-es-dificil-es-manual",
-    `${base}bitacora/2026-11-09-arch-no-es-dificil-es-manual/`,
-  ],
-])
+const blogRedirects = Object.fromEntries([["/blog", `${base}bitacora/`]])
 
 // https://astro.build/config
 export default defineConfig({

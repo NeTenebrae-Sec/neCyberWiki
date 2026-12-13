@@ -2,13 +2,13 @@
 
 El código de este repositorio es software libre bajo GPL-3.0-or-later. Puedes usarlo, modificarlo y compartirlo con las condiciones de esa licencia.
 
-**«neCyberWiki» y «neteumbra» no forman parte de esa cesión.**
+**«neCyberWiki» y «netenebrae» no forman parte de esa cesión.**
 
 Es el acuerdo habitual en los proyectos que hacen una promesa sobre su contenido: la licencia se asegura de que quien modifique el código publique lo que cambió, pero no puede impedir que un fork sea confundido con este. Solo el nombre puede hacerlo.
 
 ## Qué está reservado
 
-- Los nombres **neCyberWiki** y **neteumbra**, solos o en combinaciones como «curso neCyberWiki».
+- Los nombres **neCyberWiki** y **netenebrae**, solos o en combinaciones como «curso neCyberWiki».
 - El logotipo, el favicon y el resto de la identidad visual del sitio.
 - El dominio y las cuentas oficiales del proyecto.
 

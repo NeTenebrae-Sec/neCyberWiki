@@ -9,11 +9,11 @@
 
 Una bitácora de aprendizaje técnico en español sobre sistemas, redes, programación y ciberseguridad. Encuentra cursos adaptables, rutas de aprendizaje, prácticas documentadas y recursos gratuitos para aprender a tu ritmo.
 
-<img width="1322" height="519" alt="image" src="https://github.com/user-attachments/assets/5e2204cc-5064-4481-97c7-17e0f8d569b9" />
+![Portada de neCyberWiki](readme-cover.png)
 
 ### ¡Visita la web!
 
-[![Producción v1.1.5](https://img.shields.io/badge/Producci%C3%B3n-v1.1.5-00C853?style=for-the-badge&labelColor=30363D)](https://netenebrae-sec.github.io/neCyberWiki/)
+[![Producción v1.1.5-1](https://img.shields.io/badge/Producci%C3%B3n-v1.1.5-1-00C853?style=for-the-badge&labelColor=30363D)](https://netenebrae-sec.github.io/neCyberWiki/)
 
 ## Qué encontrarás
 
@@ -30,7 +30,7 @@ La neCyberWiki es está construyendo desde esas notas personales, con una idea c
 
 Buscamos un lugar donde cualquiera pueda encontrar una ruta para empezar, profundizar en lo que más le interesa y no sentirse solo en el proceso. **La web está mantenida al 100% con donaciones y no requiere registros**.
 
-[![Apoya el proyecto en Ko-fi](https://img.shields.io/badge/APOYA-KO--FI-FF5E5B?style=for-the-badge&labelColor=30363D&logo=ko-fi&logoColor=white)](https://ko-fi.com/neteumbra)
+[![Apoya el proyecto en Ko-fi](https://img.shields.io/badge/APOYA-KO--FI-FF5E5B?style=for-the-badge&labelColor=30363D&logo=ko-fi&logoColor=white)](https://ko-fi.com/netenebrae)
 
 
 ## Documentación y enlaces
