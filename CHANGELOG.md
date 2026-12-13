@@ -21,14 +21,6 @@ proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Ajusta el test del catálogo para reflejar el nuevo estado de publicación (1 publicada / 21 en construcción).
 
-## [1.1.4-2] - 2026-11-27
-
-### Added
-
-- Banners de los canales de Discord en `public/comunidad/banners/` (13 PNG y 13
-  SVG en 1500x500, más una versión grande en `xl/` a 1920x640) junto a los tiers
-  de Ko-Fi.
-
 ## [1.1.4] - 2026-11-26
 
 ### Changed
