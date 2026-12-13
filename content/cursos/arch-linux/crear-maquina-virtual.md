@@ -20,18 +20,3 @@ estado: "en-construccion"
 date: 2026-11-19
 ---
 
-## EN CONSTRUCCIÓN
-
-Esta lección todavía no tiene guion escrito. El video y la guía completa se publicarán cuando estén listos.
-
-## Qué cubrirá
-
-- VirtualBox como opción principal, con VMware y GNOME Boxes como equivalentes.
-- Tipo Linux, versión «Arch Linux (64-bit)».
-- En Configuración → Sistema → Placa base: **Habilitar EFI (solo sistemas especiales)**.
-- Disco de 20 GB en VDI dinámico; 4 GB de RAM o más (2 GB pueden funcionar, 4 es lo cómodo).
-- Red en modo **NAT**, que ya da salida a internet.
-- Montaje de la ISO como unidad óptica; arranque directo sin USB físico.
-- El proceso dentro de Archiso es idéntico al de hardware; SSH ayuda a copiar y pegar comandos.
-
-Mientras tanto: descarga la ISO (1.2) y repasa el temario en tu ruta. La lección aparecerá aquí cuando el guion esté listo.
