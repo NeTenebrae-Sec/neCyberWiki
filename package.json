@@ -1,7 +1,7 @@
 {
   "name": "necyberwiki",
   "type": "module",
-  "version": "1.1.4-2",
+  "version": "1.1.4-3",
   "engines": {
     "node": ">=26.13.1"
   },
