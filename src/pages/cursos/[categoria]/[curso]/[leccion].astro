@@ -71,9 +71,6 @@ const next = idx >= 0 && idx < leccionesDefecto.length - 1 ? leccionesDefecto[id
 const currentModule = info.modulos.find((modulo) =>
   modulo.lecciones.some((item) => item.slug === leccionKey),
 )
-const currentSub = currentModule?.submodulos?.find((sub) =>
-  sub.lecciones.some((item) => item.slug === leccionKey),
-)
 const numeroModulo = String(currentModule ? info.modulos.indexOf(currentModule) + 1 : 1).padStart(
   2,
   "0",
