@@ -16,7 +16,7 @@ variante: "comun"
 entorno: "hardware"
 arranque: "ambos"
 prerrequisitos: ["1.2"]
-estado: "publicada"
+estado: "en-construccion"
 date: 2026-11-19
 ---
 

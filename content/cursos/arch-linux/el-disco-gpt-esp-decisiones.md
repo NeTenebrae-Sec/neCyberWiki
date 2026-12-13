@@ -16,7 +16,7 @@ variante: "comun"
 entorno: "ambos"
 arranque: "ambos"
 prerrequisitos: ["1.7"]
-estado: "publicada"
+estado: "en-construccion"
 date: 2026-11-19
 ---
 
