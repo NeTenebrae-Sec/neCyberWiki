@@ -20,3 +20,6 @@ estado: "en-construccion"
 date: 2026-11-19
 ---
 
+## EN CONSTRUCCIÓN
+
+Esta lección todavía no tiene guion escrito. El video y la guía completa se publicarán cuando estén listos.
