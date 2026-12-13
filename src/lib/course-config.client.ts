@@ -92,8 +92,19 @@ export function fichaDeRuta(config: Partial<CursoConfig> = {}): FichaRuta {
   }
 }
 
-export function formatoDeRuta(totalRuta: number, totalCurso: number): string {
-  return `${totalRuta} clases en tu ruta · ${totalCurso} en total · Guía escrita; video en preparación.`
+export function formatoDeRuta(
+  totalRuta: number,
+  totalCurso: number,
+  videos: number,
+  pendiente: boolean,
+): string {
+  const media =
+    videos > 0
+      ? `video en ${videos} de ${totalCurso}`
+      : pendiente
+        ? "video en preparación"
+        : "sin videos prometidos"
+  return `${totalRuta} clases en tu ruta · ${totalCurso} en total · Guía escrita; ${media}.`
 }
 
 // Primera ruta que contiene `numero` (p. ej. "1.6"), prefiriendo la de la misma
@@ -354,6 +365,11 @@ function aplicarAlTemario(
   }
   for (const totalEl of doc.querySelectorAll<HTMLElement>("[data-config-total-lessons]")) {
     totalEl.textContent = `${total} ${totalEl.getAttribute("data-unidad") ?? "lecciones"}`
+  }
+  // Resumen textual de la ruta: hero (Fácil · Hardware · Solo Linux) y HUD de
+  // la lección. Sin esto el hero se quedaba con el copy SSR para siempre.
+  for (const summaryEl of doc.querySelectorAll<HTMLElement>("[data-config-summary]")) {
+    summaryEl.textContent = resumirConfig(config)
   }
   for (const badge of doc.querySelectorAll<HTMLElement>("[data-ficha-route-badge]")) {
     badge.textContent =

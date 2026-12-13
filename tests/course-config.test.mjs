@@ -60,14 +60,22 @@ test("primeraRutaConLeccion normaliza preferencias inválidas antes de preferir"
   assert.deepEqual(elegida, rutas[3])
 })
 
-test("formatoDeRuta compone el copy honesto con el total de la ruta", () => {
+test("formatoDeRuta compone el copy honesto con el total de la ruta y los videos", () => {
   assert.equal(
-    formatoDeRuta(14, 22),
+    formatoDeRuta(14, 22, 1, false),
+    "14 clases en tu ruta · 22 en total · Guía escrita; video en 1 de 22.",
+  )
+  assert.equal(
+    formatoDeRuta(18, 22, 22, false),
+    "18 clases en tu ruta · 22 en total · Guía escrita; video en 22 de 22.",
+  )
+  assert.equal(
+    formatoDeRuta(14, 22, 0, true),
     "14 clases en tu ruta · 22 en total · Guía escrita; video en preparación.",
   )
   assert.equal(
-    formatoDeRuta(18, 22),
-    "18 clases en tu ruta · 22 en total · Guía escrita; video en preparación.",
+    formatoDeRuta(14, 22, 0, false),
+    "14 clases en tu ruta · 22 en total · Guía escrita; sin videos prometidos.",
   )
 })
 
