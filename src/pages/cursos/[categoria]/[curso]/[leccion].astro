@@ -95,6 +95,13 @@ const numeroVisible = esNivel
 const numeroSecuencia = String(
   Math.max(1, leccionesDefecto.findIndex((item) => item.slug === leccionKey) + 1),
 )
+const primeraLeccion = leccionesDefecto[0]
+const primeraUrl = primeraLeccion ? leccionUrl(info, primeraLeccion, base) : url
+const inicioNumero = primeraLeccion
+  ? esNivel
+    ? String(primeraLeccion.orden).padStart(2, "0")
+    : "01"
+  : "01"
 ---
 
 <BaseLayout titulo={`${entry.data.title} · ${info.titulo}`} descripcion={entry.data.description}>
@@ -203,6 +210,7 @@ const numeroSecuencia = String(
         <CourseConfig
           curso={info}
           variant="lesson"
+          fichaUrl={url}
           leccion={{
             numero: entry.data.numero,
             variante: entry.data.variante,
@@ -327,29 +335,54 @@ const numeroSecuencia = String(
 
   <!-- Temario: drawer flotante en todas las vistas, abierto desde el FAB -->
   <div class="temario-overlay" id="temario-overlay" aria-hidden="true"></div>
-  <div class="temario" id="temario" role="complementary" aria-label="Temario del curso" inert>
+  <div
+    class="temario"
+    id="temario"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="temario-course-title"
+    aria-hidden="true"
+    inert
+  >
     <div class="temario-sheet">
       <div class="temario__head">
-        <div>
-          <h2 class="temario__title">
-            <span class="status-dot" aria-hidden="true"></span>
+        <div class="temario__head-top">
+          <span class="temario__kicker">
+            <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
             Temario
-          </h2>
-          <p class="temario__meta">
-            <span data-lesson-modules>{modulosDefecto} módulos</span>
-            {" · "}
-            <span data-lesson-total>{totalDefecto}</span>
-            {` ${esNivel ? "niveles" : "clases"}`}
-          </p>
+          </span>
+          <button
+            type="button"
+            class="temario__close btn btn-ghost btn-sm"
+            id="temario-close"
+            aria-label="Cerrar temario"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
         </div>
-        <button
-          type="button"
-          class="temario__close btn btn-ghost btn-sm"
-          id="temario-close"
-          aria-label="Cerrar temario"
+        <a class="temario__course" id="temario-course-title" href={url}>
+          {info.titulo}
+        </a>
+        <a
+          class="temario__start"
+          href={primeraUrl}
+          data-temario-start
+          title={
+            primeraLeccion
+              ? `${esNivel ? "Primer nivel" : "Primera clase"}: ${primeraLeccion.title}`
+              : `${esNivel ? "Primer nivel" : "Primera clase"}`
+          }
         >
-          <span aria-hidden="true">✕</span>
-        </button>
+          Empezar por {esNivel ? "el nivel" : "la clase"}
+          <span data-temario-start-num>{inicioNumero}</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="temario__meta">
+          <span data-lesson-modules>{modulosDefecto} módulos</span>
+          {" · "}
+          <span data-lesson-total>{totalDefecto}</span>
+          {` ${esNivel ? "niveles" : "clases"}`}
+        </p>
       </div>
 
       <CourseModuleList
@@ -375,8 +408,10 @@ const numeroSecuencia = String(
       <aside
         class="toc-drawer"
         id="toc-drawer"
-        role="complementary"
+        role="dialog"
+        aria-modal="true"
         aria-label="Índice de la lección"
+        aria-hidden="true"
         inert
       >
         <div class="toc-drawer__head">
@@ -404,6 +439,7 @@ const numeroSecuencia = String(
         class="fab fab-toc"
         id="fab-toc"
         aria-controls="toc-drawer"
+        aria-expanded="false"
         aria-label="Abrir índice de la lección"
       >
         <svg
@@ -425,27 +461,53 @@ const numeroSecuencia = String(
     </>
   )}
 
-  <button type="button" class="fab fab-temario" id="fab-temario-mobile" aria-controls="temario">
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      aria-hidden="true"
+  <div class="fab-temario-wrap" id="fab-temario-wrap">
+    <span class="fab-route-chip" id="fab-temario-chip" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="fab fab-temario"
+      id="fab-temario-mobile"
+      aria-controls="temario"
+      aria-expanded="false"
+      aria-label="Abrir temario"
     >
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <line x1="9" y1="9" x2="15" y2="9" />
-      <line x1="9" y1="13" x2="15" y2="13" />
-      <line x1="9" y1="17" x2="12" y2="17" />
-    </svg>
-    Temario ·{" "}
-    <span id="fab-temario-count">
-      <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
-    </span>
-  </button>
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <line x1="9" y1="9" x2="15" y2="9" />
+        <line x1="9" y1="13" x2="15" y2="13" />
+        <line x1="9" y1="17" x2="12" y2="17" />
+      </svg>
+      <span class="fab__label" id="fab-temario-label" aria-hidden="true">
+        Temario
+      </span>
+      <span class="fab__count" id="fab-temario-count" aria-hidden="true">
+        · <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
+      </span>
+      <svg
+        class="fab__chevron"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
 
   {rutas && (
     <script
@@ -507,17 +569,36 @@ const numeroSecuencia = String(
     }
 
     initCourseConfig((state: CourseConfigState) => {
-      // URL profunda incompatible (localStorage o deep link): la lección no
-      // pertenece a la ruta resuelta; vuelve a la ficha ("../"), que acepta
-      // cualquier configuración. También cubre toggles posteriores y eventos
-      // ncw:course-config:set que excluyan la lección actual.
-      if (rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero)) {
-        window.location.replace("../")
-        return
+      // La ruta activa puede excluir la lección actual (cambio de dificultad,
+      // entorno o arranque). No se redirige en caliente: se explica en el HUD y
+      // se ofrece la ficha con esa misma ruta por query.
+      const fueraDeRuta = Boolean(
+        rutas.length && state.ruta && !state.ruta.lecciones.includes(entryNumero),
+      )
+      const aviso = document.querySelector<HTMLElement>("[data-route-outside]")
+      if (aviso) {
+        aviso.hidden = !fueraDeRuta
+        if (fueraDeRuta) {
+          const enlace = aviso.querySelector<HTMLAnchorElement>("[data-route-outside-link]")
+          if (enlace) {
+            const params = new URLSearchParams({
+              dificultad: state.config.dificultad,
+              entorno: state.config.entorno,
+              arranque: state.config.arranque,
+            })
+            enlace.setAttribute("href", `${base}?${params.toString()}`)
+          }
+        }
       }
       if (!catalogoEl) return
       const visibles = state.ruta ? state.ruta.lecciones : []
       const numerosVisibles = numerosVisiblesPorRuta(state.ruta)
+      const primeraRuta = visibles[0] ? porNumero.get(visibles[0]) : undefined
+      const startEl = document.querySelector<HTMLElement>("[data-temario-start]")
+      if (startEl && primeraRuta) {
+        startEl.setAttribute("href", `${base}${primeraRuta.slug}/`)
+        startEl.setAttribute("title", `Primera clase: ${primeraRuta.title}`)
+      }
       const numeroVisible = numerosVisibles[entryNumero] || entryNumero
       for (const el of document.querySelectorAll<HTMLElement>("[data-lesson-visible-number]")) {
         el.textContent = numeroVisible
@@ -708,71 +789,115 @@ const numeroSecuencia = String(
     const tocDrawer = document.getElementById("toc-drawer")
     const tocOverlay = document.getElementById("toc-overlay")
     const tocFab = document.getElementById("fab-toc")
-
-    const closeTocDrawer = () => {
-      if (tocDrawer) {
-        tocDrawer.classList.remove("is-open")
-        tocDrawer.inert = true
-      }
-      if (tocOverlay) tocOverlay.classList.remove("is-open")
-      document.body.style.overflow = ""
-    }
-
-    const closeAllDrawers = () => {
-      closeTocDrawer()
-      setTemarioDrawer(false)
-    }
-
-    tocFab?.addEventListener("click", () => {
-      setTemarioDrawer(false)
-      tocDrawer?.classList.add("is-open")
-      tocOverlay?.classList.add("is-open")
-      if (tocDrawer) tocDrawer.inert = false
-      document.body.style.overflow = "hidden"
-    })
-
-    document.getElementById("toc-close")?.addEventListener("click", closeAllDrawers)
-    tocOverlay?.addEventListener("click", closeAllDrawers)
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeAllDrawers()
-    })
-
-    tocDrawer
-      ?.querySelectorAll("a[href]")
-      .forEach((link) => link.addEventListener("click", closeAllDrawers))
-
-    // Temario drawer (siempre, en todas las vistas; abierto desde el FAB)
     const temarioDrawer = document.getElementById("temario")
     const temarioOverlayEl = document.getElementById("temario-overlay")
+    const temarioFab = document.getElementById("fab-temario-mobile")
+    const temarioClose = document.getElementById("temario-close")
+    const tocClose = document.getElementById("toc-close")
 
-    const setTemarioDrawer = (open) => {
-      if (!temarioDrawer) return
-      temarioDrawer.classList.toggle("is-open", open)
-      temarioDrawer.inert = !open
-      temarioDrawer.setAttribute("aria-hidden", String(!open))
-      temarioOverlayEl?.classList.toggle("is-open", open)
-      temarioOverlayEl?.setAttribute("aria-hidden", String(!open))
-      document.body.style.overflow = open ? "hidden" : ""
+    const drawers = {
+      toc: { el: tocDrawer, overlay: tocOverlay, fab: tocFab, close: tocClose, origen: null },
+      temario: {
+        el: temarioDrawer,
+        overlay: temarioOverlayEl,
+        fab: temarioFab,
+        close: temarioClose,
+        origen: null,
+      },
     }
-    setTemarioDrawer(false)
 
-    document.getElementById("fab-temario-mobile")?.addEventListener("click", () => {
-      closeTocDrawer()
-      setTemarioDrawer(true)
-      document.getElementById("temario-close")?.focus()
-    })
-    document.getElementById("temario-open")?.addEventListener("click", () => {
-      closeTocDrawer()
-      setTemarioDrawer(true)
-    })
-    document
-      .getElementById("temario-close")
-      ?.addEventListener("click", () => setTemarioDrawer(false))
-    temarioOverlayEl?.addEventListener("click", () => setTemarioDrawer(false))
+    const focusables = (root) =>
+      [
+        ...root.querySelectorAll(
+          "a[href], button:not([disabled]), summary, input:not([disabled]), select, textarea, [tabindex]:not([tabindex='-1'])",
+        ),
+      ].filter((el) => !el.hidden && el.offsetParent !== null)
+
+    const trapFocus = (event, root) => {
+      const items = focusables(root)
+      if (!items.length) {
+        event.preventDefault()
+        return
+      }
+      const first = items[0]
+      const last = items[items.length - 1]
+      const active = document.activeElement
+      if (event.shiftKey && (active === first || !root.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !root.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    const cerrarDrawer = (key, restaurarFoco = true) => {
+      const drawer = drawers[key]
+      if (!drawer?.el) return
+      drawer.el.classList.remove("is-open")
+      drawer.el.inert = true
+      drawer.el.setAttribute("aria-hidden", "true")
+      drawer.overlay?.classList.remove("is-open")
+      drawer.overlay?.setAttribute("aria-hidden", "true")
+      drawer.fab?.setAttribute("aria-expanded", "false")
+      if (restaurarFoco && drawer.origen) drawer.origen.focus()
+      drawer.origen = null
+      if (!Object.values(drawers).some((item) => item.el?.classList.contains("is-open"))) {
+        document.body.style.overflow = ""
+      }
+    }
+
+    const abrirDrawer = (key) => {
+      const drawer = drawers[key]
+      if (!drawer?.el || drawer.el.classList.contains("is-open")) return
+      for (const [otraKey, otro] of Object.entries(drawers)) {
+        if (otraKey !== key && otro.el?.classList.contains("is-open")) cerrarDrawer(otraKey, false)
+      }
+      const activo = document.activeElement
+      drawer.origen =
+        activo instanceof HTMLElement && activo !== document.body ? activo : drawer.fab
+      drawer.el.classList.add("is-open")
+      drawer.el.inert = false
+      drawer.el.setAttribute("aria-hidden", "false")
+      drawer.overlay?.classList.add("is-open")
+      drawer.overlay?.setAttribute("aria-hidden", "false")
+      drawer.fab?.setAttribute("aria-expanded", "true")
+      document.body.style.overflow = "hidden"
+      drawer.close?.focus()
+    }
+
+    const drawerAbierto = () =>
+      Object.keys(drawers).find((key) => drawers[key].el?.classList.contains("is-open"))
+
+    tocFab?.addEventListener("click", () => abrirDrawer("toc"))
+    tocClose?.addEventListener("click", () => cerrarDrawer("toc"))
+    tocOverlay?.addEventListener("click", () => cerrarDrawer("toc"))
+    tocDrawer
+      ?.querySelectorAll("a[href]")
+      .forEach((link) => link.addEventListener("click", () => cerrarDrawer("toc", false)))
+
+    temarioFab?.addEventListener("click", () => abrirDrawer("temario"))
+    document.getElementById("temario-open")?.addEventListener("click", () => abrirDrawer("temario"))
+    temarioClose?.addEventListener("click", () => cerrarDrawer("temario"))
+    temarioOverlayEl?.addEventListener("click", () => cerrarDrawer("temario"))
     temarioDrawer
       ?.querySelectorAll("a[href]")
-      .forEach((link) => link.addEventListener("click", () => setTemarioDrawer(false)))
+      .forEach((link) => link.addEventListener("click", () => cerrarDrawer("temario", false)))
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        const abierto = drawerAbierto()
+        if (abierto) cerrarDrawer(abierto)
+        return
+      }
+      if (event.key !== "Tab") return
+      const abierto = drawerAbierto()
+      if (abierto) trapFocus(event, drawers[abierto].el)
+    })
+
+    // Estado inicial: cerrados, inertes y sin bloquear el scroll.
+    cerrarDrawer("toc", false)
+    cerrarDrawer("temario", false)
 
     const modulesKey = `ncw:modules:${slug}`
     const readOpen = () => {
@@ -812,6 +937,154 @@ const numeroSecuencia = String(
         )
       })
     }
+  </script>
+
+  <script is:inline>
+    // Pulso de ruta: un cambio en el configurador enciende la píldora tocada,
+    // barre el resumen, pulsa el FAB y deja preparadas las lecciones que entran
+    // para que brillen una vez al abrir el temario. No persiste entre recargas.
+    ;(() => {
+      const hud = document.querySelector(".course-config-lesson-hud")
+      const fab = document.getElementById("fab-temario-mobile")
+      const fabChip = document.getElementById("fab-temario-chip")
+      const fabLabel = document.getElementById("fab-temario-label")
+      const temario = document.getElementById("temario")
+      const status = document.querySelector("[data-route-status]")
+      const badge = document.querySelector("[data-route-fresh-badge]")
+      if (!hud) return
+
+      let prevVisibles = null
+      let prevConfig = null
+      let pending = null
+      let pulseTimer = 0
+      let replayTimer = 0
+      const itemTimers = new Map()
+
+      const clearItem = (el) => {
+        const timer = itemTimers.get(el)
+        if (timer) window.clearTimeout(timer)
+        itemTimers.delete(el)
+        el.classList.remove("is-route-entering")
+        el.querySelector(".sy-route-flag")?.remove()
+      }
+
+      const marcarEntrantes = (slugs) => {
+        for (const slug of slugs) {
+          const el = document.querySelector(`[data-lesson-item="${CSS.escape(slug)}"]`)
+          if (!el) continue
+          clearItem(el)
+          el.classList.add("is-route-entering")
+          if (!el.querySelector(".sy-route-flag")) {
+            const flag = document.createElement("span")
+            flag.className = "sy-route-flag"
+            flag.textContent = "Nueva"
+            el.querySelector(".sy-lesson")?.appendChild(flag)
+          }
+          itemTimers.set(
+            el,
+            window.setTimeout(() => clearItem(el), 1400),
+          )
+        }
+      }
+
+      // El temario es modal: el cambio ocurre con el drawer cerrado. Al abrirlo,
+      // las lecciones que entraron brillan una vez y el recuerdo se consume.
+      const reproducirPendiente = () => {
+        if (!pending) return
+        const slugs = pending.entran
+        pending = null
+        if (!slugs.length) return
+        window.clearTimeout(replayTimer)
+        replayTimer = window.setTimeout(() => marcarEntrantes(slugs), 40)
+      }
+
+      const pulsar = (entran, salen, config, anterior) => {
+        window.clearTimeout(pulseTimer)
+        hud.querySelectorAll(".lesson-hud__group.is-route-changed").forEach((group) => {
+          group.classList.remove("is-route-changed")
+        })
+        for (const el of [hud, fab]) {
+          if (!el) continue
+          el.classList.remove("is-route-pulse")
+          void el.offsetWidth
+          el.classList.add("is-route-pulse")
+        }
+        for (const [eje, attr] of [
+          ["dificultad", "data-config-difficulty"],
+          ["entorno", "data-config-environment"],
+          ["arranque", "data-config-boot"],
+        ]) {
+          if (anterior[eje] !== config[eje]) {
+            hud.querySelector(`[${attr}]`)?.classList.add("is-route-changed")
+          }
+        }
+
+        const partesDelta = []
+        if (entran.length) partesDelta.push(`+${entran.length}`)
+        if (salen.length) partesDelta.push(`-${salen.length}`)
+        const delta = partesDelta.length ? ` · ${partesDelta.join(" / ")} clases` : ""
+        const mensajeChip = `Ruta actualizada${delta}`
+
+        if (fabChip) {
+          fabChip.textContent = mensajeChip
+          fabChip.classList.remove("is-visible")
+          void fabChip.offsetWidth
+          fabChip.classList.add("is-visible")
+        }
+        if (fabLabel) fabLabel.textContent = "Temario"
+        fab?.setAttribute("aria-label", `Abrir temario. ${mensajeChip}`)
+
+        badge?.classList.add("is-visible")
+        pulseTimer = window.setTimeout(() => {
+          for (const el of [hud, fab]) el?.classList.remove("is-route-pulse")
+          hud.querySelectorAll(".lesson-hud__group.is-route-changed").forEach((group) => {
+            group.classList.remove("is-route-changed")
+          })
+          badge?.classList.remove("is-visible")
+          fabChip?.classList.remove("is-visible")
+          fab?.setAttribute("aria-label", "Abrir temario")
+        }, 3200)
+
+        if (status) {
+          const totalEl = hud.querySelector("[data-config-total-lessons]")
+          const total = totalEl?.textContent?.trim() || ""
+          const modulos = hud.querySelector("[data-lesson-modules]")?.textContent?.trim() || ""
+          const salida = salen.length ? ` Salen ${salen.length}.` : ""
+          const entrada = entran.length ? ` Entran ${entran.length}.` : ""
+          status.textContent = `Ruta actualizada: ${total}, ${modulos}.${salida}${entrada}`
+        }
+      }
+
+      document.addEventListener("ncw:course-config", (event) => {
+        const detail = event.detail || {}
+        const visibles = Array.isArray(detail.visibles) ? detail.visibles : []
+        const config = detail.config || {}
+        if (!prevVisibles || !prevConfig) {
+          prevVisibles = visibles
+          prevConfig = config
+          return
+        }
+        const antes = new Set(prevVisibles)
+        const ahora = new Set(visibles)
+        const entran = visibles.filter((slug) => !antes.has(slug))
+        const salen = prevVisibles.filter((slug) => !ahora.has(slug))
+        const anterior = prevConfig
+        const cambio = ["dificultad", "entorno", "arranque"].some(
+          (eje) => anterior[eje] !== config[eje],
+        )
+        prevVisibles = visibles
+        prevConfig = config
+        if (!cambio) return
+        pending = { entran, salen }
+        pulsar(entran, salen, config, anterior)
+        if (temario?.classList.contains("is-open")) reproducirPendiente()
+      })
+
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return
+        if (event.target.closest("#fab-temario-mobile, #temario-open")) reproducirPendiente()
+      })
+    })()
   </script>
 </BaseLayout>
 
@@ -1232,27 +1505,103 @@ const numeroSecuencia = String(
 
   .temario__head {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.6rem;
-    padding-bottom: 0.75rem;
-    margin-bottom: 0.75rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-bottom: 0.85rem;
+    margin-bottom: 0.85rem;
     border-bottom: 1px solid var(--line);
   }
 
-  .temario__title {
+  .temario__head-top {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .temario__kicker {
+    display: inline-flex;
+    align-items: center;
     gap: 0.45rem;
-    font-size: 1.05rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  .temario__course {
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
     letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition:
+      color var(--dur-panel) var(--ease-out),
+      border-color var(--dur-panel) var(--ease-out);
+  }
+
+  .temario__course:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .temario__course:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  .temario__start {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    align-self: flex-start;
+    padding: 0.25rem 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .temario__start:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .temario__start:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+  }
+
+  .temario__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .temario__close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .temario__meta {
-    margin-top: 0.25rem;
+    margin-top: 0;
     font-family: var(--font-mono);
-    font-size: 0.6rem;
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
     color: var(--ink-muted);
   }
 
@@ -1335,6 +1684,20 @@ const numeroSecuencia = String(
     color: var(--ink-muted);
   }
 
+  .toc-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .toc-drawer__close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .toc-drawer :global(.note-toc) {
     margin-block: 0;
     padding: 0;
@@ -1351,40 +1714,243 @@ const numeroSecuencia = String(
     position: fixed;
     bottom: 1.5rem;
     z-index: var(--z-sticky);
-    display: flex;
+    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 0.55rem 0.85rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.95rem;
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.06em;
+    text-transform: uppercase;
     line-height: 1;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--bg-raised);
     border: 1px solid var(--line-strong);
-    border-radius: 999px;
-    box-shadow: var(--shadow-paper, 0 2px 8px rgba(0, 0, 0, 0.12));
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-paper);
     cursor: pointer;
+    white-space: nowrap;
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+      transform var(--dur-panel) var(--ease-out),
+      background-color var(--dur-panel) var(--ease-out),
+      border-color var(--dur-panel) var(--ease-out),
+      box-shadow var(--dur-panel) var(--ease-out);
   }
 
   .fab:hover {
     transform: translateY(-1px);
-    box-shadow: var(--shadow-raised, 0 4px 16px rgba(0, 0, 0, 0.18));
+    background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .fab:focus-visible {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .fab[aria-expanded="true"] {
+    background: color-mix(in srgb, var(--bg-raised) 85%, var(--accent) 15%);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .fab__count {
+    color: var(--ink-dim);
+    font-weight: 500;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fab {
+      transition: none;
+    }
+
+    .fab:hover,
+    .fab:focus-visible {
+      transform: none;
+    }
   }
 
   .fab-toc {
     left: 1.5rem;
   }
 
-  .fab-temario {
+  .fab-temario-wrap {
+    position: fixed;
     right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
   }
 
-  /* Desktop: índice is an attached left-edge tab with vertical label; temario FAB is mobile-only */
+  .fab-temario {
+    position: relative;
+    right: auto;
+    bottom: auto;
+  }
+
+  .fab__chevron {
+    color: var(--ink-dim);
+    transition:
+      transform var(--dur-panel) var(--ease-out),
+      color var(--dur-panel) var(--ease-out);
+  }
+
+  .fab-temario:hover .fab__chevron,
+  .fab-temario:focus-visible .fab__chevron {
+    transform: translateX(2px);
+    color: var(--accent);
+  }
+
+  .fab-route-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--neon-green, #00f781);
+    color: var(--neon-green-ink, #003919);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--neon-green, #00f781) 40%, transparent);
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+    pointer-events: none;
+    max-width: min(18rem, calc(100vw - 2rem));
+    text-align: right;
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+  }
+
+  .fab-route-chip.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: ncw-chip-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Desktop: el índice queda como pestaña vertical al borde izquierdo y mantiene
+     el transform al expandirse; el temario conserva su anclaje abajo a la derecha. */
+  /* Pulso de ruta: el FAB avisa de que el temario cambió y el contador cruza
+     al nuevo total. La animación termina en la sombra base del FAB. */
+  @keyframes ncw-fab-pulse {
+    0% {
+      transform: scale(1);
+      box-shadow:
+        0 0 0 1px var(--neon-green, #00f781),
+        0 0 0 6px color-mix(in srgb, var(--neon-green, #00f781) 22%, transparent),
+        0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    45% {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 0 1px var(--neon-green, #00f781),
+        0 0 26px color-mix(in srgb, var(--neon-green, #00f781) 30%, transparent),
+        0 14px 30px rgba(0, 0, 0, 0.4);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent),
+        0 0 18px color-mix(in srgb, var(--neon-green, #00f781) 20%, transparent),
+        0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  @keyframes ncw-fab-halo {
+    0% {
+      transform: scale(1);
+      opacity: 0.72;
+    }
+    70% {
+      opacity: 0.18;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ncw-chip-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .fab.is-route-pulse {
+    border-color: var(--neon-green, #00f781);
+    color: var(--ink);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--neon-green, #00f781) 16%, var(--bg-raised)) 0%,
+      color-mix(in srgb, var(--accent) 8%, var(--bg-raised)) 100%
+    );
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent),
+      0 0 26px color-mix(in srgb, var(--neon-green, #00f781) 30%, transparent),
+      0 12px 28px rgba(0, 0, 0, 0.45);
+    animation: ncw-fab-pulse 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
+  }
+
+  .fab.is-route-pulse::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px solid var(--neon-green, #00f781);
+    pointer-events: none;
+    animation: ncw-fab-halo 1600ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+
+  .fab.is-route-pulse .fab__icon,
+  .fab.is-route-pulse .fab__chevron {
+    color: var(--neon-green, #00f781);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fab.is-route-pulse {
+      animation: none;
+      border-color: var(--neon-green, #00f781);
+      border-width: 2px;
+      background: color-mix(in srgb, var(--neon-green, #00f781) 14%, var(--bg-raised));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent);
+    }
+
+    .fab.is-route-pulse::before {
+      animation: none;
+      display: none;
+    }
+
+    .fab-route-chip {
+      transition: none;
+    }
+
+    .fab-route-chip.is-visible {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   @media (min-width: 1024px) {
     .fab-toc {
       top: 50%;
@@ -1395,16 +1961,20 @@ const numeroSecuencia = String(
       gap: 0.45rem;
       width: auto;
       height: auto;
+      min-width: 34px;
       padding: 0.9rem 0.42rem;
       border-left: 0;
       border-radius: 0 0.65rem 0.65rem 0;
+      color: var(--ink-dim);
+      background: var(--bg);
       box-shadow: none;
       transform: translateY(-50%);
       transition:
-        transform var(--dur-panel) var(--ease-out),
-        box-shadow var(--dur-panel) var(--ease-out),
+        padding var(--dur-panel) var(--ease-out),
         background-color var(--dur-panel) var(--ease-out),
-        border-color var(--dur-panel) var(--ease-out);
+        border-color var(--dur-panel) var(--ease-out),
+        color var(--dur-panel) var(--ease-out),
+        box-shadow var(--dur-panel) var(--ease-out);
     }
 
     .fab-toc .fab__label {
@@ -1415,11 +1985,19 @@ const numeroSecuencia = String(
     }
 
     .fab-toc:hover,
-    .fab-toc:focus-visible {
-      transform: translate(0.35rem, -50%);
+    .fab-toc:focus-visible,
+    .fab-toc[aria-expanded="true"] {
+      transform: translateY(-50%);
+      padding: 0.9rem 0.78rem 0.9rem 0.56rem;
+      color: var(--ink);
       background: color-mix(in srgb, var(--bg) 85%, var(--accent) 15%);
       border-color: var(--accent);
-      box-shadow: var(--shadow-raised, 0 4px 16px rgba(0, 0, 0, 0.18));
+      box-shadow: var(--shadow-lift);
+    }
+
+    .fab-toc:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1428,7 +2006,8 @@ const numeroSecuencia = String(
       }
 
       .fab-toc:hover,
-      .fab-toc:focus-visible {
+      .fab-toc:focus-visible,
+      .fab-toc[aria-expanded="true"] {
         transform: translateY(-50%);
       }
     }

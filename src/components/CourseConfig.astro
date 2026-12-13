@@ -1,16 +1,27 @@
 ---
-import { CONFIG_POR_DEFECTO } from "../lib/tracks"
+import { buscarRuta, CONFIG_POR_DEFECTO } from "../lib/tracks"
 import type { CursoPublicado } from "../lib/catalog"
 
 interface Props {
-  curso: Pick<CursoPublicado, "slug" | "rutas" | "progreso">
+  curso: Pick<CursoPublicado, "slug" | "rutas" | "progreso" | "lecciones" | "modulos" | "unidad">
   variant?: "hero" | "lesson" | "top-difficulty"
   leccion?: { numero: string; variante: string; entorno: string; arranque: string }
+  fichaUrl?: string
 }
 
-const { curso, variant = "hero", leccion } = Astro.props
+const { curso, variant = "hero", leccion, fichaUrl } = Astro.props
 const rutas = curso.rutas
 const compartirVariante = Boolean(curso.progreso?.compartirVariante)
+// Ruta por defecto (Fácil · Hardware · Solo): lo que se pinta sin JS. El
+// cliente repinta estos mismos nodos al leer query/localStorage.
+const rutaDefecto = rutas?.length ? buscarRuta(rutas, CONFIG_POR_DEFECTO) : undefined
+const totalDefecto = rutaDefecto ? rutaDefecto.lecciones.length : curso.lecciones.length
+const modulosDefecto = rutaDefecto
+  ? curso.modulos.filter((modulo) =>
+      modulo.lecciones.some((leccion) => rutaDefecto.lecciones.includes(leccion.numero)),
+    ).length
+  : curso.modulos.length
+const unidadLabel = curso.unidad === "nivel" ? "niveles" : "clases"
 const uid = (eje: string) => `${curso.slug}-${eje}`
 // Solo la lección emite data-lesson-*: sin ellos no hay atenuación (la ficha no pasa el prop).
 const leccionAttrs = leccion
@@ -220,6 +231,38 @@ const leccionAttrs = leccion
         </label>
       </fieldset>
     </div>
+
+    <div class="lesson-hud__foot">
+      <p class="lesson-hud__route">
+        <span class="lesson-hud__route-label">Tu ruta:</span>
+        <strong class="lesson-hud__route-value" data-config-summary>
+          Fácil · Hardware · Solo Linux
+        </strong>
+        <span class="lesson-hud__route-count">
+          <span data-config-total-lessons data-unidad={unidadLabel}>
+            {totalDefecto} {unidadLabel}
+          </span>
+          {" · "}
+          <span data-lesson-modules>{modulosDefecto} módulos</span>
+        </span>
+      </p>
+      <span class="lesson-hud__fresh" data-route-fresh-badge aria-hidden="true">
+        Ruta actualizada
+      </span>
+    </div>
+    {fichaUrl && (
+      <p class="lesson-hud__notice" data-route-outside hidden>
+        <span class="status-dot status-dot--cyan" aria-hidden="true"></span>
+        <span>
+          Esta clase no está en la ruta activa.
+          <a href={fichaUrl} data-route-outside-link>
+            Ver la ficha del curso
+          </a>
+          .
+        </span>
+      </p>
+    )}
+    <p class="sr-only" data-route-status role="status" aria-live="polite"></p>
   </div>
 )}
 
@@ -893,5 +936,150 @@ const leccionAttrs = leccion
     border-color: color-mix(in srgb, var(--danger) 55%, transparent);
     background: color-mix(in srgb, var(--danger) 10%, transparent);
     color: var(--danger);
+  }
+
+  /* Resumen de la ruta activa: el HUD deja de ser tres filas de píldoras y
+     responde «qué ruta tengo y cuánto abarca». El cliente lo repinta en cada
+     cambio; el SSR pinta la ruta por defecto. */
+  .lesson-hud__foot {
+    flex: 0 0 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem 0.75rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+  }
+
+  .lesson-hud__route {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.45rem;
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .lesson-hud__route-label {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .lesson-hud__route-value {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .lesson-hud__route-count {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lesson-hud__fresh {
+    padding: 0.12rem 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 2px;
+    color: var(--accent);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity var(--dur-ui) var(--ease-out);
+  }
+
+  .lesson-hud__fresh.is-visible {
+    opacity: 1;
+  }
+
+  /* La ruta activa puede excluir la lección actual. En vez de redirigir en
+     caliente, el HUD lo dice y ofrece la ficha con la misma ruta aplicada. */
+  .lesson-hud__notice {
+    flex: 0 0 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--ink-dim);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .lesson-hud__notice[hidden] {
+    display: none;
+  }
+
+  .lesson-hud__notice a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Pulso de ruta: cada cambio enciende la píldora tocada, barre el resumen y
+     pulsa el FAB. Se reinicia, no se apila; en reduced motion queda un anillo
+     estático. El brillo siempre usa el acento del sitio, incluso en dificultad. */
+  @keyframes ncw-route-glow {
+    0% {
+      box-shadow:
+        0 0 0 1px var(--accent),
+        0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+      filter: brightness(1.16);
+    }
+    100% {
+      box-shadow: 0 0 0 1px transparent;
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes ncw-route-sweep {
+    from {
+      background-position: -120% 0;
+    }
+    to {
+      background-position: 220% 0;
+    }
+  }
+
+  .course-config-lesson-hud.is-route-pulse
+    .lesson-hud__group.is-route-changed
+    .lesson-hud__pill
+    input:checked
+    + .lesson-hud__pill-body {
+    animation: ncw-route-glow 800ms var(--ease-out) both;
+  }
+
+  .course-config-lesson-hud.is-route-pulse .lesson-hud__route {
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--accent) 22%, transparent) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 220% 100%;
+    animation: ncw-route-sweep 600ms var(--ease-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .course-config-lesson-hud.is-route-pulse
+      .lesson-hud__group.is-route-changed
+      .lesson-hud__pill
+      input:checked
+      + .lesson-hud__pill-body {
+      animation: none;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .course-config-lesson-hud.is-route-pulse .lesson-hud__route {
+      animation: none;
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
   }
 </style>

@@ -366,6 +366,11 @@ function aplicarAlTemario(
   for (const totalEl of doc.querySelectorAll<HTMLElement>("[data-config-total-lessons]")) {
     totalEl.textContent = `${total} ${totalEl.getAttribute("data-unidad") ?? "lecciones"}`
   }
+  // Resumen textual de la ruta: hero (Fácil · Hardware · Solo Linux) y HUD de
+  // la lección. Sin esto el hero se quedaba con el copy SSR para siempre.
+  for (const summaryEl of doc.querySelectorAll<HTMLElement>("[data-config-summary]")) {
+    summaryEl.textContent = resumirConfig(config)
+  }
   for (const badge of doc.querySelectorAll<HTMLElement>("[data-ficha-route-badge]")) {
     badge.textContent =
       `${ENTORNO_LABEL[config.entorno]} · ${ARRANQUE_LABEL[config.arranque]}`.toUpperCase()

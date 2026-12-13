@@ -4,6 +4,13 @@ Todos los cambios notables de este proyecto se documentan en este archivo. El
 formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.4-4] - 2026-12-13
+
+### Changed
+
+- Hace mucho más visible el cambio de ruta en la lección: el FAB «Temario» muestra un chip con el delta (`+N/-M clases`), resalte con glow/halo y salida suave al adaptar dificultad/entorno/arranque.
+- Mantiene el feedback accesible: actualiza el `aria-label` del FAB temporalmente y respeta `prefers-reduced-motion` con un estado estático.
+
 ## [1.1.4-3] - 2026-12-13
 
 ### Changed
