@@ -39,11 +39,11 @@ En esta lección no vas a escribir un solo comando. Vamos a sentarnos a charlar 
 
 Lo primero que conviene soltar es la idea de que Arch es «un Linux más». Falso. Es una distribución independiente, con gestor de paquetes propio, criterios propios y una cultura propia. No hereda nada de Debian, ni de Fedora, ni de nadie: lo que ves ahí es obra de su propio equipo.
 
-La historia arranca en marzo de 2002, cuando Judd Vinet, un desarrollador canadiense, se cansó de instalar distribuciones que decidían todo por él. Su apuesta: entregarte únicamente una base ligera y dejarte a ti el resto del escenario. La idea prendió tanto que hoy ni siquiera vive sola: proyectos como Manjaro u Omarchy existen montados sobre sus espaldas.
+El primer lanzamiento llegó en marzo de 2002. Judd Vinet, desarrollador canadiense, admiraba la simplicidad de Slackware, BSD, PLD Linux y CRUX, pero echaba en falta un manejo de dependencias decente. Su apuesta fue tomar esa base de simplicidad y construir algo más usable: un sistema ligero con su propio gestor de paquetes, pacman. La idea prendió tanto que hoy ni siquiera vive sola: proyectos como Manjaro u Omarchy existen montados sobre sus espaldas.
 
 ¿Y qué encontrarás cuando termines la instalación? Un sistema que funciona… y punto. Sin escritorio preparado, sin cortafuegos activado, sin una montaña de programas decorativos ocupando espacio. La parte acogedora la pones tú, pieza a pieza.
 
-Compáralo con lo que ocurre con Ubuntu, Linux Mint o CachyOS: allí enciendes la máquina y todo está servido en bandeja. En Arch, en cambio, te entregan la mesa y las patas por separado, y el menú lo escribes tú.
+Compáralo con lo que ocurre con Ubuntu, Linux Mint o CachyOS: allí enciendes la máquina y todo está servido en bandeja. En Arch, en cambio, te entregan los cimientos y la caja de herramientas; la casa la diseñas y la armas tú.
 
 Esa es exactamente la raíz de la leyenda negra. No es que Arch sea cruel contigo: simplemente se despide al terminar la instalación y te deja el taller a tu cargo.
 
@@ -85,7 +85,7 @@ Nadie te exige ser un oráculo de la terminal ni recitar flags de memoria. La ú
 
 Busca una versión llamada «Arch 11» y no la vas a hallar: no existe tal numeración ni fechas de lanzamiento que aguardar. Arch es rolling release, esto es, una corriente continua: al actualizar, siempre recibes lo último que llegó al repositorio. Da igual si tu instalación cumplió tres años ayer: al pasarla por la lavadora hoy, queda como nueva y flamante.
 
-El espejo son las ediciones LTS de Ubuntu, que clavan los paquetes en versiones concretas buscando meses de estabilidad a futuro. Arch no participa de esa fiesta conservadora: apenas un paquete aparece upstream, viaja a tu equipo.
+El espejo son las ediciones LTS de Ubuntu, que clavan los paquetes en versiones concretas buscando años de estabilidad a futuro. Arch no participa de esa fiesta conservadora: apenas un paquete aparece upstream, viaja a tu equipo.
 
 El lado brillante: software fresco perpetuamente, sin ceremonias de reinstalación semestrales. El lado sombrío: alguna actualización ocasional llega con cambios que exigen adaptación por tu parte. Me ha tocado sufrir eso un par de veces en toda mi trayectoria con Arch, y ambas se arreglaron igual: leyendo las noticias oficiales y actualizando con paciencia en lugar de prisa. Tenemos una clase entera dedicada a eso (la 3.1) para practicar sin sobresaltos.
 
@@ -100,8 +100,6 @@ El **Arch User Repository (AUR)** es el archivo gigante que sostiene la comunida
 Para quien siente curiosidad genuina por el interior de su máquina, quien quiere dominar GNU/Linux de verdad y no por descarga de tutoriales, quien disfruta ensamblando su propio entorno. Si buscas todo resuelto y sin un solo roce de fricción, hay opciones más amables en el mercado.
 
 Y una confesión honesta: pocas satisfacciones tecnológicas superan a encender un equipo que levantaste con tus propias manos y verlo funcionando. Eso engancha.
-
-Con la teoría aterrizada, toca acción: en la **lección 1.2** descargamos la ISO desde el sitio oficial y verificamos su integridad, para dejar el medio de instalación en condiciones.
 
 ## Qué vas a construir
 
@@ -124,4 +122,6 @@ Hardware, memoria, espacio en disco, USB, copia de seguridad y conexión: el des
 - ¿De qué manera facilita el diagnóstico de averías un sistema construido con piezas modulares?
 - ¿Qué implica que Arch sea rolling release, y qué lo separa de una LTS tipo Ubuntu?
 - ¿Qué papel cumplen ArchWiki y AUR, y qué cuidados exige descargar desde la AUR?
+
+Con la teoría aterrizada, toca acción: en la **lección 1.2** descargamos la ISO desde el sitio oficial y verificamos su integridad antes de preparar el medio de instalación.
 
