@@ -11,5 +11,5 @@ export const site = {
     github: "https://github.com/NeTenebrae-Sec/neCyberWiki",
     youtube: "https://www.youtube.com/@neteumbra",
   },
-  koFi: "https://ko-fi.com/neteumbra",
+  koFi: "https://ko-fi.com/netenebrae",
 }
