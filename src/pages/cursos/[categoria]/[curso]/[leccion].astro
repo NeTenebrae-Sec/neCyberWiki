@@ -461,36 +461,53 @@ const inicioNumero = primeraLeccion
     </>
   )}
 
-  <button
-    type="button"
-    class="fab fab-temario"
-    id="fab-temario-mobile"
-    aria-controls="temario"
-    aria-expanded="false"
-    aria-label="Abrir temario"
-  >
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.2"
-      stroke-linecap="round"
-      aria-hidden="true"
+  <div class="fab-temario-wrap" id="fab-temario-wrap">
+    <span class="fab-route-chip" id="fab-temario-chip" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="fab fab-temario"
+      id="fab-temario-mobile"
+      aria-controls="temario"
+      aria-expanded="false"
+      aria-label="Abrir temario"
     >
-      <rect x="3" y="3" width="18" height="18" rx="2" />
-      <line x1="9" y1="9" x2="15" y2="9" />
-      <line x1="9" y1="13" x2="15" y2="13" />
-      <line x1="9" y1="17" x2="12" y2="17" />
-    </svg>
-    <span class="fab__label" aria-hidden="true">
-      Temario
-    </span>
-    <span class="fab__count" id="fab-temario-count" aria-hidden="true">
-      · <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
-    </span>
-  </button>
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <line x1="9" y1="9" x2="15" y2="9" />
+        <line x1="9" y1="13" x2="15" y2="13" />
+        <line x1="9" y1="17" x2="12" y2="17" />
+      </svg>
+      <span class="fab__label" id="fab-temario-label" aria-hidden="true">
+        Temario
+      </span>
+      <span class="fab__count" id="fab-temario-count" aria-hidden="true">
+        · <span id="fab-done">0</span>/<span data-lesson-total>{totalDefecto}</span>
+      </span>
+      <svg
+        class="fab__chevron"
+        width="14"
+        height="14"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m9 18 6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
 
   {rutas && (
     <script
@@ -929,6 +946,8 @@ const inicioNumero = primeraLeccion
     ;(() => {
       const hud = document.querySelector(".course-config-lesson-hud")
       const fab = document.getElementById("fab-temario-mobile")
+      const fabChip = document.getElementById("fab-temario-chip")
+      const fabLabel = document.getElementById("fab-temario-label")
       const temario = document.getElementById("temario")
       const status = document.querySelector("[data-route-status]")
       const badge = document.querySelector("[data-route-fresh-badge]")
@@ -999,6 +1018,22 @@ const inicioNumero = primeraLeccion
             hud.querySelector(`[${attr}]`)?.classList.add("is-route-changed")
           }
         }
+
+        const partesDelta = []
+        if (entran.length) partesDelta.push(`+${entran.length}`)
+        if (salen.length) partesDelta.push(`-${salen.length}`)
+        const delta = partesDelta.length ? ` · ${partesDelta.join(" / ")} clases` : ""
+        const mensajeChip = `Ruta actualizada${delta}`
+
+        if (fabChip) {
+          fabChip.textContent = mensajeChip
+          fabChip.classList.remove("is-visible")
+          void fabChip.offsetWidth
+          fabChip.classList.add("is-visible")
+        }
+        if (fabLabel) fabLabel.textContent = "Temario"
+        fab?.setAttribute("aria-label", `Abrir temario. ${mensajeChip}`)
+
         badge?.classList.add("is-visible")
         pulseTimer = window.setTimeout(() => {
           for (const el of [hud, fab]) el?.classList.remove("is-route-pulse")
@@ -1006,7 +1041,9 @@ const inicioNumero = primeraLeccion
             group.classList.remove("is-route-changed")
           })
           badge?.classList.remove("is-visible")
-        }, 900)
+          fabChip?.classList.remove("is-visible")
+          fab?.setAttribute("aria-label", "Abrir temario")
+        }, 3200)
 
         if (status) {
           const totalEl = hud.querySelector("[data-config-total-lessons]")
@@ -1746,8 +1783,62 @@ const inicioNumero = primeraLeccion
     left: 1.5rem;
   }
 
-  .fab-temario {
+  .fab-temario-wrap {
+    position: fixed;
     right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: var(--z-sticky);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.5rem;
+  }
+
+  .fab-temario {
+    position: relative;
+    right: auto;
+    bottom: auto;
+  }
+
+  .fab__chevron {
+    color: var(--ink-dim);
+    transition: transform var(--dur-panel) var(--ease-out), color var(--dur-panel) var(--ease-out);
+  }
+
+  .fab-temario:hover .fab__chevron,
+  .fab-temario:focus-visible .fab__chevron {
+    transform: translateX(2px);
+    color: var(--accent);
+  }
+
+  .fab-route-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    background: var(--neon-green, #00f781);
+    color: var(--neon-green-ink, #003919);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--neon-green, #00f781) 40%, transparent);
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+    pointer-events: none;
+    max-width: min(18rem, calc(100vw - 2rem));
+    text-align: right;
+    transition:
+      opacity 360ms var(--ease-out),
+      transform 360ms var(--ease-out);
+  }
+
+  .fab-route-chip.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    animation: ncw-chip-enter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   /* Desktop: el índice queda como pestaña vertical al borde izquierdo y mantiene
@@ -1756,43 +1847,105 @@ const inicioNumero = primeraLeccion
      al nuevo total. La animación termina en la sombra base del FAB. */
   @keyframes ncw-fab-pulse {
     0% {
+      transform: scale(1);
       box-shadow:
-        0 0 0 1px var(--accent),
-        0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent);
+        0 0 0 1px var(--neon-green, #00f781),
+        0 0 0 6px color-mix(in srgb, var(--neon-green, #00f781) 22%, transparent),
+        0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    45% {
+      transform: scale(1.06);
+      box-shadow:
+        0 0 0 1px var(--neon-green, #00f781),
+        0 0 26px color-mix(in srgb, var(--neon-green, #00f781) 30%, transparent),
+        0 14px 30px rgba(0, 0, 0, 0.4);
     }
     100% {
-      box-shadow: var(--shadow-paper, 0 2px 8px rgba(0, 0, 0, 0.12));
+      transform: scale(1);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent),
+        0 0 18px color-mix(in srgb, var(--neon-green, #00f781) 20%, transparent),
+        0 12px 28px rgba(0, 0, 0, 0.4);
     }
   }
 
-  @keyframes ncw-count-pulse {
+  @keyframes ncw-fab-halo {
     0% {
-      opacity: 0.2;
-      transform: translateY(-2px);
+      transform: scale(1);
+      opacity: 0.72;
+    }
+    70% {
+      opacity: 0.18;
+    }
+    100% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+  }
+
+  @keyframes ncw-chip-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(8px) scale(0.92);
     }
     100% {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
 
   .fab.is-route-pulse {
-    animation: ncw-fab-pulse 800ms var(--ease-out) both;
+    border-color: var(--neon-green, #00f781);
+    color: var(--ink);
+    background: linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--neon-green, #00f781) 16%, var(--bg-raised)) 0%,
+      color-mix(in srgb, var(--accent) 8%, var(--bg-raised)) 100%
+    );
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent),
+      0 0 26px color-mix(in srgb, var(--neon-green, #00f781) 30%, transparent),
+      0 12px 28px rgba(0, 0, 0, 0.45);
+    animation: ncw-fab-pulse 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 1;
   }
 
-  .fab.is-route-pulse #fab-temario-count {
-    display: inline-block;
-    animation: ncw-count-pulse 500ms var(--ease-out) both;
+  .fab.is-route-pulse::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    border: 2px solid var(--neon-green, #00f781);
+    pointer-events: none;
+    animation: ncw-fab-halo 1600ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+  }
+
+  .fab.is-route-pulse .fab__icon,
+  .fab.is-route-pulse .fab__chevron {
+    color: var(--neon-green, #00f781);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .fab.is-route-pulse {
       animation: none;
-      border-color: var(--accent);
+      border-color: var(--neon-green, #00f781);
+      border-width: 2px;
+      background: color-mix(in srgb, var(--neon-green, #00f781) 14%, var(--bg-raised));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--neon-green, #00f781) 45%, transparent);
     }
 
-    .fab.is-route-pulse #fab-temario-count {
+    .fab.is-route-pulse::before {
       animation: none;
+      display: none;
+    }
+
+    .fab-route-chip {
+      transition: none;
+    }
+
+    .fab-route-chip.is-visible {
+      animation: none;
+      opacity: 1;
+      transform: none;
     }
   }
 
