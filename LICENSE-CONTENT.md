@@ -1,6 +1,6 @@
 # Licencia del contenido
 
-Copyright (c) 2026 neteumbra
+Copyright (c) 2026 netenebrae
 
 El contenido de neCyberWiki — las lecciones, la bitácora, el roadmap, los diagramas y las capturas propias — está bajo la licencia **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International** (CC BY-NC-SA 4.0).
 
@@ -13,7 +13,7 @@ neCyberWiki existe para que aprender informática no cueste nada y siga siendo a
 
 Bajo estas condiciones:
 
-- **Reconocimiento:** acreditar «neCyberWiki — neteumbra», enlazar a la web original y decir si has cambiado algo.
+- **Reconocimiento:** acreditar «neCyberWiki — netenebrae», enlazar a la web original y decir si has cambiado algo.
 - **No comercial:** no usar el material para fines comerciales.
 - **CompartirIgual:** si adaptas el material, publica tu versión bajo la misma licencia.
 

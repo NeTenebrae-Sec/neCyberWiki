@@ -18,13 +18,14 @@
 import { copyFile, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
+import { DEFAULT_BASE } from "../site.config.mjs"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const sourceDir = path.join(root, "content/_WRITEUPS/OverTheWire/bandit")
 const assetsDir = path.join(sourceDir, "assets")
 const outDir = path.join(root, "content/cursos/bandit")
 const publicDir = path.join(root, "public/cursos/bandit")
-const base = (process.env.NCW_BASE || "/neCyberWiki/").replace(/\/?$/, "/")
+const base = (process.env.NCW_BASE || DEFAULT_BASE).replace(/\/?$/, "/")
 const ethicsUrl =
   "https://github.com/NeTenebrae-Sec/neCyberWiki/blob/main/content/Codigo%20de%20conducta.md"
 
@@ -217,10 +218,12 @@ const main = async () => {
       replaceWikiLinks(
         replaceImages(normalizeHeadings(replaceCallouts(body)), level, usedAssets, assetByNorm),
       )
-        .replaceAll("/neCyberWiki/notas/bandit/", "/neCyberWiki/cursos/bandit/")
+        .replaceAll("/neCyberWiki/notas/bandit/", "/cursos/bandit/")
+        .replaceAll("/neCyberWiki/cursos/bandit/", "/cursos/bandit/")
         .replace(/\n-{3,}\n-{3,}\n/g, "\n---\n"),
     )
-      .replaceAll("/neCyberWiki/notas/bandit/", "/neCyberWiki/cursos/bandit/")
+      .replaceAll("/neCyberWiki/notas/bandit/", "/cursos/bandit/")
+      .replaceAll("/neCyberWiki/cursos/bandit/", "/cursos/bandit/")
       .replace(/\n-{3,}\n-{3,}\n/g, "\n---\n")
       .replaceAll("Aqui se presenta", "Aquí se presenta")
       .replaceAll("\u200b", "")
