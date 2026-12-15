@@ -6,7 +6,7 @@ export const site = {
   descripcion:
     "Cursos, notas de laboratorio y bitácora sobre Linux, redes y ciberseguridad en español. Sin cuentas, sin backend y con el progreso guardado en tu navegador.",
   // `import.meta.env` existe en Vite/Astro, no en Node (los tests importan este módulo).
-  base: (import.meta.env as ImportMetaEnv | undefined)?.PUBLIC_NCW_BASE || "/neCyberWiki/",
+  base: (import.meta.env as ImportMetaEnv | undefined)?.PUBLIC_NCW_BASE || "/",
   redes: {
     github: "https://github.com/NeTenebrae-Sec/neCyberWiki",
     youtube: "https://www.youtube.com/@netenebrae",

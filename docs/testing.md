@@ -57,8 +57,7 @@ Para inspeccionar el DOM o el `localStorage` desde la consola del navegador con 
 El workflow `link-check.yml` ejecuta lychee sobre el **sitio construido** (`dist/**/*.html`) en cada PR, no sobre los Markdown fuente: así se evitan falsos positivos de sintaxis Obsidian y de rutas relativas al source. Antes de chequear se prepara un árbol temporal:
 
 1. copia de `dist/`;
-2. los canonicals absolutos `https://netenebrae-sec.github.io/neCyberWiki/...` se reescriben a `/neCyberWiki/...` para resolverlos contra el build, no contra el sitio desplegado (que puede no tener aún las rutas de la rama);
-3. symlink `neCyberWiki -> site` como directorio **hermano**, para resolver `/neCyberWiki/...` con `--root-dir` sin recursar.
+2. los canonicals absolutos `https://wiki.netenebrae.me/...` se reescriben a rutas root-relative para resolverlos contra el build, no contra el sitio desplegado (que puede no tener aún las rutas de la rama).
 
 YouTube y `polimetro.com` se excluyen porque bloquean a los checkers con 403, y `gnu.org` porque responde 429 o timeout a los runners de forma sostenida (dos enlaces en `bandit/17.md` y `bandit/18.md`). El 429 de otros hosts se acepta porque es rate limiting, no un enlace muerto. Un enlace realmente roto se corrige, nunca se ignora ni se desactiva el gate.
 
@@ -67,13 +66,12 @@ Para reproducirlo en local con la misma versión de lychee que CI (v0.24.2):
 ```bash
 CHECK_ROOT=/tmp/ncw-linkcheck
 rm -rf "$CHECK_ROOT" && mkdir -p "$CHECK_ROOT"
-cp -R dist "$CHECK_ROOT/site"
-ln -s "$CHECK_ROOT/site" "$CHECK_ROOT/neCyberWiki"
-find "$CHECK_ROOT/site" -name '*.html' -print0 \
-  | xargs -0 sed -i 's#https://netenebrae-sec\.github\.io/neCyberWiki#/neCyberWiki#g'
+cp -R dist/. "$CHECK_ROOT/"
+find "$CHECK_ROOT" -name '*.html' -print0 \
+  | xargs -0 sed -i 's#https://wiki\.netenebrae\.me##g'
 lychee --no-progress --root-dir "$CHECK_ROOT" --index-files index.html \
   --exclude 'youtube\.com' --exclude 'www\.gnu\.org' \
   --exclude 'www\.polimetro\.com' \
   --accept '100..=103, 200..=299, 429' \
-  "$CHECK_ROOT/site/**/*.html"
+  "$CHECK_ROOT/**/*.html"
 ```

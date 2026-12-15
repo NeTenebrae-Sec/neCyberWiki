@@ -26,9 +26,9 @@ Cualquier gate que falle bloquea el PR. No se desactivan gates: si falla un chec
 
 ## Comprobación de enlaces
 
-`link-check.yml` usa `lycheeverse/lychee-action@v2` (v0.24.2) sobre el sitio construido, con `fail: true`. Antes de chequear, un step prepara un árbol temporal con `dist/` copiado, canonicals propios reescritos a rutas root-relative y un symlink hermano `neCyberWiki -> site`. Opciones relevantes:
+`link-check.yml` usa `lycheeverse/lychee-action@v2` (v0.24.2) sobre el sitio construido, con `fail: true`. Antes de chequear, un step prepara un árbol temporal con `dist/` copiado y canonicals propios reescritos a rutas root-relative. Opciones relevantes:
 
-- `--root-dir <temporal>` para resolver `/neCyberWiki/...` contra el symlink.
+- `--root-dir <temporal>` para resolver rutas absolutas (`/...`) contra el build local.
 - `--index-files index.html` para que las rutas con `/` final encuentren el `index.html`.
 - `--exclude youtube\.com` porque YouTube devuelve 403 a los checkers automatizados.
 - `--exclude www\.gnu\.org` porque responde 429 o timeout a los runners de forma sostenida (enlaces en `bandit/17.md` y `bandit/18.md`); no son enlaces muertos.
@@ -39,21 +39,21 @@ Los errores se revisan en el resumen del run; un enlace muerto se corrige o se e
 
 ## Despliegue
 
-`deploy.yml` publica **dos versiones del mismo sitio** en un único sitio de GitHub Pages:
+`deploy.yml` publica **dos versiones del mismo sitio** en un único sitio de GitHub Pages, servido bajo el dominio custom `wiki.netenebrae.me`:
 
 | Rama | URL | Base de Astro |
 | --- | --- | --- |
-| `main` | `https://netenebrae-sec.github.io/neCyberWiki/` | `/neCyberWiki/` |
-| `dev` | `https://netenebrae-sec.github.io/neCyberWiki/dev/` | `/neCyberWiki/dev/` |
+| `main` | `https://wiki.netenebrae.me/` | `/` |
+| `dev` | `https://wiki.netenebrae.me/dev/` | `/dev/` |
 
 ### Cómo funciona
 
 1. Hace checkout de `main` en `site-main/` y de `dev` en `site-dev/`.
-2. Instala dependencias y compila cada rama por separado. El build de `dev` recibe `PUBLIC_NCW_BASE=/neCyberWiki/dev/`, que `astro.config.mjs` y `src/data/site.ts` usan como base.
+2. Instala dependencias y compila cada rama por separado. El build de `dev` recibe `PUBLIC_NCW_BASE=/dev/`, que `astro.config.mjs` y `src/data/site.ts` usan como base.
 3. Ensambla un único artifact `_site/`: el build de `main` en la raíz y el de `dev` en `_site/dev/`.
 4. Sube el artifact y lo publica con `actions/deploy-pages@v5` en el environment `github-pages`.
 
-GitHub Pages solo permite un sitio por repositorio y los deployments son atómicos: cada push publica el artifact completo con las dos versiones. Por eso un push a `main` también reconstruye staging, y viceversa.
+GitHub Pages solo permite un sitio por repositorio y los deployments son atómicos: cada push publica el artifact completo con las dos versiones. Por eso un push a `main` también reconstruye staging, y viceversa. El dominio custom se fija con `public/CNAME`.
 
 ### Verificación del despliegue
 
@@ -61,11 +61,11 @@ Tras un push:
 
 ```bash
 gh run list --workflow=deploy.yml --limit 3
-curl -I https://netenebrae-sec.github.io/neCyberWiki/
-curl -I https://netenebrae-sec.github.io/neCyberWiki/dev/
+curl -I https://wiki.netenebrae.me/
+curl -I https://wiki.netenebrae.me/dev/
 ```
 
-En staging, los enlaces internos, el favicon y el bundle de Pagefind deben apuntar a `/neCyberWiki/dev/`.
+En staging, los enlaces internos, el favicon y el bundle de Pagefind deben apuntar a `/dev/`.
 
 ## Promotiones y releases
 

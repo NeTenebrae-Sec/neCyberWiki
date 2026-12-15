@@ -258,12 +258,16 @@ test("las imágenes de Bandit apuntan a /cursos/bandit/ y existen en public", as
     const raw = await readFile(file, "utf8")
     for (const match of raw.matchAll(/!\[[^\]]*\]\(([^)"\s]+)\)/g)) {
       const src = match[1]
-      if (!src.startsWith("/neCyberWiki/cursos/bandit/")) continue
-      referencias.add(src.replace("/neCyberWiki/cursos/bandit/", ""))
+      if (!src.startsWith("/cursos/bandit/")) continue
+      referencias.add(src.replace("/cursos/bandit/", ""))
     }
     assert.ok(
       !raw.includes("/neCyberWiki/notas/bandit/"),
       `${file} conserva una ruta antigua de notas`,
+    )
+    assert.ok(
+      !raw.includes("/neCyberWiki/cursos/bandit/"),
+      `${file} conserva una ruta antigua con base /neCyberWiki/`,
     )
   }
 

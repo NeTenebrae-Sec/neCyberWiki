@@ -20,7 +20,7 @@ content/  ──build──>  dist/  ──Pages──>  navegador
 | Lenguaje | TypeScript y JavaScript vanilla; sin frameworks de UI |
 | Contenido | Content Collections con `glob` y esquemas Zod |
 | Búsqueda | Pagefind, índice generado en `postbuild` |
-| Despliegue | GitHub Pages bajo el base path `/neCyberWiki/` |
+| Despliegue | GitHub Pages con dominio custom `wiki.netenebrae.me` (base `/`; staging `/dev/`) |
 
 ## Estructura de fuentes
 
@@ -70,7 +70,7 @@ La disponibilidad se **calcula**, no se declara. Un curso aparece si tiene lecci
 | `/perfil/` | Perfil local |
 | `/terminos/` | Términos y uso legal |
 
-El buscador vive en el header del shell; `/buscar/` fue eliminado. Las redirecciones activas (`/categorias`, `/certificados`, `/notas`, `/blog`, rutas antiguas de Arch y Bandit) se declaran en `astro.config.mjs` e incluyen siempre el base `/neCyberWiki/`.
+El buscador vive en el header del shell; `/buscar/` fue eliminado. Las redirecciones activas (`/categorias`, `/certificados`, `/notas`, `/blog`, rutas antiguas de Arch y Bandit) se declaran en `astro.config.mjs` y se componen con la base configurada (`/` en producción, `/dev/` en staging).
 
 ## Búsqueda
 

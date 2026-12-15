@@ -2,7 +2,12 @@ import { defineConfig } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
 import rehypeLazyImages from "./src/lib/rehype-lazy-images.mjs"
 
-const base = process.env.PUBLIC_NCW_BASE || "/neCyberWiki/"
+const base = process.env.PUBLIC_NCW_BASE || "/"
+const withBase = (path) => {
+  const normalizedBase = base.endsWith("/") ? base : `${base}/`
+  const normalizedPath = path.replace(/^\/+/, "")
+  return `${normalizedBase}${normalizedPath}`
+}
 
 // Mapa de slugs antiguos (curso `arch-linux-facil`) a los nuevos del curso adaptable.
 const archLecciones = {
@@ -18,36 +23,36 @@ const archLecciones = {
 
 const archRedirects = Object.fromEntries(
   ["/cursos/arch-linux-facil", "/cursos/linux-y-sistemas/arch-linux-facil"].flatMap((prefijo) => [
-    [prefijo, `${base}cursos/linux-y-sistemas/arch-linux/`],
+    [prefijo, withBase("/cursos/linux-y-sistemas/arch-linux/")],
     ...Object.entries(archLecciones).map(([antiguo, nuevo]) => [
       `${prefijo}/${antiguo}`,
-      `${base}cursos/linux-y-sistemas/arch-linux/${nuevo}/`,
+      withBase(`/cursos/linux-y-sistemas/arch-linux/${nuevo}/`),
     ]),
   ]),
 )
 
 const banditRedirects = Object.fromEntries([
-  ["/notas", `${base}cursos/`],
-  ["/notas/bandit", `${base}cursos/linux-y-sistemas/bandit/`],
+  ["/notas", withBase("/cursos/")],
+  ["/notas/bandit", withBase("/cursos/linux-y-sistemas/bandit/")],
   ...Array.from({ length: 19 }, (_, nivel) => nivel).map((nivel) => [
     `/notas/bandit/${nivel}`,
-    `${base}cursos/linux-y-sistemas/bandit/${nivel}/`,
+    withBase(`/cursos/linux-y-sistemas/bandit/${nivel}/`),
   ]),
 ])
 
-const blogRedirects = Object.fromEntries([["/blog", `${base}bitacora/`]])
+const blogRedirects = Object.fromEntries([["/blog", withBase("/bitacora/")]])
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://netenebrae-sec.github.io",
+  site: "https://wiki.netenebrae.me",
   base,
   redirects: {
     ...archRedirects,
     ...banditRedirects,
     ...blogRedirects,
-    "/categorias": `${base}cursos/`,
-    "/certificados": `${base}cursos/`,
-    "/certificados/verificar": `${base}cursos/`,
+    "/categorias": withBase("/cursos/"),
+    "/certificados": withBase("/cursos/"),
+    "/certificados/verificar": withBase("/cursos/"),
   },
   markdown: {
     rehypePlugins: [rehypeLazyImages],
