@@ -4,6 +4,18 @@ Todos los cambios notables de este proyecto se documentan en este archivo. El
 formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.6] - 2026-12-14
+
+### Changed
+
+- Publica el sitio en el dominio custom `https://wiki.netenebrae.me/` (producción en raíz) y mantiene el staging en `/dev/` dentro del mismo despliegue de GitHub Pages.
+- Centraliza la URL y la base por defecto en `site.config.mjs` y normaliza los redirects con `withBase()`.
+- Actualiza workflows de deploy/link-check, CNAME y documentación para el nuevo dominio/base.
+
+### Fixed
+
+- Migra rutas hardcodeadas `/neCyberWiki/` en lecciones de Bandit, script de importación y tests para evitar enlaces rotos en la base raíz.
+
 ## [1.1.5-1] - 2026-12-13
 
 ### Fixed
