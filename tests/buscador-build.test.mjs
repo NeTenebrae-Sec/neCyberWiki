@@ -97,7 +97,9 @@ test("las páginas noindex no llevan data-pagefind-body", { skip }, async () => 
 test("los enlaces del inicio no duplican la barra de la base", { skip }, async () => {
   const html = await read("index.html")
   const baseSinBarra = site.base.replace(/\/$/, "")
-  assert.doesNotMatch(html, new RegExp(`${baseSinBarra}//`), "enlace con barra doble en el inicio")
+  // Con base "/" el prefijo vacío haría coincidir "https://"; acotamos a atributos.
+  const doubleSlash = baseSinBarra ? new RegExp(`${baseSinBarra}//`) : /(?:href|src|action)="\/\//
+  assert.doesNotMatch(html, doubleSlash, "enlace con barra doble en el inicio")
 })
 
 test("la portada usa el CTA de perfil y el acordeón de rutas", { skip }, async () => {

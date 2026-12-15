@@ -61,7 +61,7 @@ jobs:
       - name: Build dev (staging)
         working-directory: site-dev
         env:
-          PUBLIC_NCW_BASE: /neCyberWiki/dev/
+          PUBLIC_NCW_BASE: /dev/
         run: npm run build
 
       - name: Assemble site (main at /, dev at /dev/)
