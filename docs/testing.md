@@ -65,10 +65,11 @@ Para reproducirlo en local con la misma versión de lychee que CI (v0.24.2):
 
 ```bash
 CHECK_ROOT=/tmp/ncw-linkcheck
+SITE_URL="https://$(tr -d '[:space:]' < public/CNAME)"
 rm -rf "$CHECK_ROOT" && mkdir -p "$CHECK_ROOT"
 cp -R dist/. "$CHECK_ROOT/"
 find "$CHECK_ROOT" -name '*.html' -print0 \
-  | xargs -0 sed -i 's#https://wiki\.netenebrae\.me##g'
+  | xargs -0 sed -i "s#${SITE_URL}##g"
 lychee --no-progress --root-dir "$CHECK_ROOT" --index-files index.html \
   --exclude 'youtube\.com' --exclude 'www\.gnu\.org' \
   --exclude 'www\.polimetro\.com' \

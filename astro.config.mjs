@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
 import rehypeLazyImages from "./src/lib/rehype-lazy-images.mjs"
+import { DEFAULT_BASE, SITE_URL } from "./site.config.mjs"
 
-const base = process.env.PUBLIC_NCW_BASE || "/"
+const base = process.env.PUBLIC_NCW_BASE || DEFAULT_BASE
 const withBase = (path) => {
   const normalizedBase = base.endsWith("/") ? base : `${base}/`
   const normalizedPath = path.replace(/^\/+/, "")
@@ -44,7 +45,7 @@ const blogRedirects = Object.fromEntries([["/blog", withBase("/bitacora/")]])
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://wiki.netenebrae.me",
+  site: SITE_URL,
   base,
   redirects: {
     ...archRedirects,

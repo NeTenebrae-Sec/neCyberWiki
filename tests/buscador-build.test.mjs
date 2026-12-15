@@ -98,9 +98,7 @@ test("los enlaces del inicio no duplican la barra de la base", { skip }, async (
   const html = await read("index.html")
   const baseSinBarra = site.base.replace(/\/$/, "")
   // Con base "/" el prefijo vacío haría coincidir "https://"; acotamos a atributos.
-  const doubleSlash = baseSinBarra
-    ? new RegExp(`${baseSinBarra}//`)
-    : /(?:href|src|action)="\/\//
+  const doubleSlash = baseSinBarra ? new RegExp(`${baseSinBarra}//`) : /(?:href|src|action)="\/\//
   assert.doesNotMatch(html, doubleSlash, "enlace con barra doble en el inicio")
 })
 
