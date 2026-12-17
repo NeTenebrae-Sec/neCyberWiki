@@ -79,14 +79,25 @@ novatos. Te aseguro que con el tiempo eso se convierte en su mayor ventaja.
 
 ## Exigente, no difícil
 
-**Dark Souls** tiene la etiqueta de juego *«difícil»*, pero quien lo ha jugado
-sabe que **las reglas son transparentes**: no hay trampas, no hay ayudas y cada
-derrota es básicamente tu culpa —menospreciaste un golpe, corriste sin mirar,
-insististe en algo suicida—.
+Mano te doy otro ejempolo: A **Shin Megami Tensei** siempre le cuelgan la
+etiqueta de juego *«imposible»* o *«castigador»*, pero la realidad es otra: **la
+gente cree que es difícil porque intenta jugarlo en piloto automático.** Si
+entras a una pelea spameando el mismo botón sin mirar debilidades, ignoras los
+buffs y no lees qué hace cada demonio, te barren en dos turnos. No porque el
+juego haga trampa, sino porque **te está cobrando no haber comprendido sus
+mecánicas**. En el momento en que entiendes los que haces, la supuesta
+«dificultad» desaparece y todo empieza a cobrar sentido.
 
-**Arch es el mismo trato, en versión sistema operativo.** El sistema te pide que
-conozcas las mecánicas de lo que estás manejando. *Cero botones milagrosos* que
-resuelvan un conflicto ocultándote el problema de fondo.
+**Con Arch Linux pasa exactamente lo mismo.** Su fama de sistema *«solo para
+genios»* nace de gente que quiso usarlo igual que Windows o una distro
+prefabricada: dándole a *Siguiente, Siguiente, Aceptar* o peor, copiando
+comandos sin leer qué hacen.
+
+Arch no es difícil, **es exigente**. No te deja jugar en automático ni esconde
+sus problemas detrás de *«botones milagrosos»* que resuelven un conflicto
+tapándolo con una animación bonita. Te pide que conozcas las mecánicas de lo que
+estás manejando. Y créeme: en cuanto entiendes cómo funcionan sus piezas, te das
+cuenta de que el mito era puro ruido.
 
 ## La modularidad: Linux es un LEGO
 
