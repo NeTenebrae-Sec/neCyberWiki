@@ -4,6 +4,9 @@ description: "Qué es el curso de Arch Linux de neCyberWiki, cómo funcionan sus
 tags: ["arch-linux", "linux", "curso", "roadmap"]
 date: 2026-12-20
 draft: false
+ficha:
+  - label: "Lecciones"
+    value: "22 en 3 módulos"
 ---
 
 <!--
@@ -64,49 +67,6 @@ Estados que verás en el temario:
 **Meta orientativa:** terminar todas las lecciones en **abril de 2027**. No es una fecha cerrada: el ritmo real depende del tiempo y de la vida, y el calendario se ajusta sobre la marcha.
 
 ## Temario
-
-### Módulo 1 — Preparación
-
-Entender qué es Arch y preparar ISO, medio de arranque, firmware y disco.
-
-- **1.1 · Qué es Arch Linux** — Historia, KISS, modularidad, rolling release y para quién es. · <span class="status status--active"><span class="status-dot" aria-hidden="true"></span>Publicada: 2026-11-19</span>
-- **1.2 · Descargar y verificar la ISO** — Imagen oficial en archlinux.org y SHA256. · <span class="status status--pending"><span class="status-dot status-dot--amber" aria-hidden="true"></span>Próxima</span>
-- **1.3 · Crear el USB de instalación** <span class="chip chip--stamp">Hardware</span> — USB GPT/UEFI sin borrar el disco equivocado. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **1.4 · Crear la máquina virtual** <span class="chip">VM</span> — UEFI, 4 GB de RAM y 20 GB para practicar sin riesgo. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **1.5 · BIOS/UEFI, GPT y Secure Boot** <span class="chip chip--stamp">Hardware</span> — Modo UEFI + GPT, Secure Boot fuera y arranque USB. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **1.6 · Dual boot: preparar Windows** <span class="chip chip--warn">Dual boot</span> — Fast Startup, BitLocker, backup y espacio libre. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **1.7 · Archiso: terminal, teclado y red** — Teclado español, `iwctl` y SSH opcional. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-
-### Módulo 2 — Instalación
-
-Instalar el sistema base y el escritorio por la ruta elegida, incluido dual boot.
-
-- **2.1 · El disco: GPT, ESP y decisiones** — Identificar disco, GPT, ESP, raíz y ruta. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-
-#### Ruta Fácil (`archinstall`)
-
-- **2.2 · archinstall: disco y sistema base** — Disco, bootloader, hostname y usuarios (sin escribir aún). · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.3 · archinstall: escritorio y perfil** — GNOME, PipeWire, NetworkManager, zona horaria, kernel e instalación. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.4 · Dual boot con archinstall** <span class="chip chip--warn">Dual boot</span> — Compartir ESP con Windows sin formatearla. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-
-#### Ruta Avanzada (a mano)
-
-- **2.5 · Particionado manual** — Esquema GPT, ESP, raíz, formato y montajes. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.6 · Sistema base manual** — `pacstrap`, `fstab`, `chroot`, locale, timezone, usuarios, `sudo` y red. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.7 · Bootloader manual** — GRUB en la ESP y configuración de arranque. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.8 · Dual boot manual** <span class="chip chip--warn">Dual boot</span> — Detección de Windows en GRUB sin romper su arranque. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **2.9 · Escritorio manual: BSPWM** — BSPWM sobre X11, drivers, audio, red, LightDM y atajos base. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-
-### Módulo 3 — Configuración
-
-Dejar el sistema actualizado, seguro y mantenible.
-
-- **3.1 · Primer arranque y update** — Primer update con `pacman` y chequeo de red, audio y drivers. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **3.2 · Pacman: instalar, buscar y mantener** — Gestión sin actualizaciones parciales. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **3.3 · AUR y paru** — Qué es el AUR, flujo con `paru` y lectura de `PKGBUILD`. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **3.4 · ZRAM y mantenimiento** — Swap en RAM, `swappiness=150` y rutina ligera. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **3.5 · UFW y DNS** — Firewall sensato con UFW y DNS pública en NetworkManager. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
-- **3.6 · HOME, dotfiles y backups + checklist** — Configuración en `HOME`, dotfiles, respaldos útiles y cierre. · <span class="status"><span class="status-dot status-dot--stamp" aria-hidden="true"></span>En construcción</span>
 
 ## Dónde verlo y dejar feedback
 

@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content"
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import TableOfContents from "../../components/TableOfContents.astro"
+import ArchLinuxTemario from "../../components/blog/ArchLinuxTemario.astro"
 import { site } from "../../data/site"
 import {
   entryNumber,
@@ -95,6 +96,12 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
               <dt>Lectura</dt>
               <dd>{minutes} min</dd>
             </div>
+            {post.data.ficha.map((item) => (
+              <div class="post-ficha__row">
+                <dt>{item.label}</dt>
+                <dd>{item.value}</dd>
+              </div>
+            ))}
             <div class="post-ficha__row">
               <dt>Etiquetas</dt>
               <dd>{String(post.data.tags.length).padStart(2, "0")}</dd>
@@ -134,6 +141,7 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 
           <div class="prose post-prose">
             <Content />
+            {slug === "arch-linux-roadmap" && <ArchLinuxTemario />}
           </div>
 
           <footer class="post-foot">
@@ -677,6 +685,25 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 
   .post-prose {
     max-width: var(--measure);
+    counter-reset: post-section;
+  }
+
+  .post-prose h2 {
+    counter-increment: post-section;
+    scroll-margin-top: calc(var(--header-offset) + 1.25rem);
+  }
+
+  .post-prose h2::before {
+    content: counter(post-section, decimal-leading-zero) " / ";
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.4;
   }
 
   .post-prose > p:first-of-type::first-letter {
