@@ -182,6 +182,55 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* --- Contenido de la entrada ---------------------------------------------- */
+
+.post-prose > blockquote:first-of-type {
+  margin-block: 0 1.6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--warn);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn) 8%, var(--bg-sunken));
+  color: var(--ink-dim);
+}
+
+.post-prose > blockquote:first-of-type p:first-child {
+  color: var(--ink);
+}
+
+.post-prose > blockquote:first-of-type strong {
+  color: var(--warn);
+}
+
+.post-prose .status {
+  padding: 0.08rem 0.42rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  opacity: 1;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.post-prose .status--active {
+  border-color: color-mix(in srgb, var(--signal) 38%, transparent);
+  background: var(--signal-soft);
+}
+
+.post-prose .status--pending {
+  border-color: color-mix(in srgb, var(--warn) 38%, transparent);
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+}
+
+.post-prose .chip {
+  padding: 0.08rem 0.38rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  vertical-align: baseline;
+}
+
 @media (max-width: 900px) {
   .blog-hero__meta {
     padding-top: 1.25rem;

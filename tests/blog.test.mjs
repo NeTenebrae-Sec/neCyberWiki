@@ -28,6 +28,11 @@ test("readingMinutes cuenta palabras sin comentarios ni código y devuelve al me
   assert.equal(readingMinutes(body), 1)
 })
 
+test("readingMinutes ignora etiquetas HTML", () => {
+  const body = '<span class="status">Publicada</span> ' + "texto ".repeat(199)
+  assert.equal(readingMinutes(body), 1)
+})
+
 test("entryNumber numera de más reciente a más antigua", () => {
   assert.equal(entryNumber(0, 1), "01")
   assert.equal(entryNumber(0, 6), "06")
