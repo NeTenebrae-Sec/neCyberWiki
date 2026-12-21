@@ -43,6 +43,14 @@ const blog = defineCollection({
     tags: z.array(z.string()).default([]),
     date: z.date(),
     draft: z.boolean().default(false),
+    ficha: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.string(),
+        }),
+      )
+      .default([]),
   }),
 })
 

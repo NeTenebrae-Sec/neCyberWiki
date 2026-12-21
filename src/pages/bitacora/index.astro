@@ -50,8 +50,8 @@ const countLabel = (n: number, one: string, many: string) =>
             Bitácora de <em>campo.</em>
           </h1>
           <p class="lead blog-hero__lead">
-            Lo que sale del laboratorio antes de ser curso: pruebas, errores, decisiones y notas de
-            investigación. Sin pulir de más.
+            Lo que sale del laboratorio antes de convertirse en curso: decisiones de arquitectura,
+            pruebas en sistemas reales, errores documentados y notas de investigación sin relleno.
           </p>
         </div>
 
@@ -89,12 +89,12 @@ const countLabel = (n: number, one: string, many: string) =>
             <span class="meta blog-section__note">Destacada</span>
           </div>
 
-          <article class="featured-post sheet sheet--cut">
+          <article class="featured-post sheet sheet--cut chamfer-card">
             <span class="tape featured-post__tape" aria-hidden="true"></span>
             <div class="featured-post__grid">
               <div class="featured-post__main">
                 <div class="featured-post__meta">
-                  <span class="docket">Entrada {featured.entry}</span>
+                  <span class="post-entry-pill">Entrada {featured.entry}</span>
                   <time class="meta" datetime={featured.date.toISOString()}>
                     {featured.longDate}
                   </time>
@@ -119,13 +119,22 @@ const countLabel = (n: number, one: string, many: string) =>
                 </div>
               </div>
 
-              <aside class="featured-post__aside" aria-label="Ficha de la entrada destacada">
-                <p class="meta">Ficha de la entrada</p>
+              <aside
+                class="featured-post__aside"
+                aria-label="Resumen técnico de la entrada destacada"
+              >
+                <p class="meta">Resumen técnico</p>
                 <dl class="blog-facts">
                   <div>
                     <dt>Entrada</dt>
                     <dd>{featured.entry}</dd>
                   </div>
+                  {featured.post.data.ficha.map((item) => (
+                    <div>
+                      <dt>{item.label}</dt>
+                      <dd>{item.value}</dd>
+                    </div>
+                  ))}
                   <div>
                     <dt>Fecha</dt>
                     <dd>{featured.shortDate}</dd>
@@ -135,8 +144,8 @@ const countLabel = (n: number, one: string, many: string) =>
                     <dd>{featured.minutes} min</dd>
                   </div>
                   <div>
-                    <dt>Etiquetas</dt>
-                    <dd>{String(featured.tags.length).padStart(2, "0")}</dd>
+                    <dt>Estado</dt>
+                    <dd class="featured-post__status">Publicada</dd>
                   </div>
                 </dl>
                 <p class="featured-post__note">
@@ -242,16 +251,16 @@ const countLabel = (n: number, one: string, many: string) =>
               <section class="blog-card" aria-labelledby="blog-tags-title">
                 <div class="blog-card__head">
                   <h2 class="blog-card__title" id="blog-tags-title">
-                    Temas del archivo
+                    Rutas relacionadas / Temas
                   </h2>
                   <span class="meta">{countLabel(tags.length, "etiqueta", "etiquetas")}</span>
                 </div>
                 <div class="blog-tag-list">
                   {tags.map(({ tag, count }) => (
-                    <a class="blog-tag" href="#archivo" data-quick-tag={tag}>
+                    <button type="button" class="blog-tag" data-quick-tag={tag}>
                       <span>#{tag}</span>
                       <span class="blog-tag__count">{String(count).padStart(2, "0")}</span>
-                    </a>
+                    </button>
                   ))}
                 </div>
               </section>
@@ -271,7 +280,7 @@ const countLabel = (n: number, one: string, many: string) =>
                 </a>
               </section>
 
-              <section class="blog-card blog-card--support sheet sheet--cut">
+              <section class="blog-card blog-card--support chamfer-card-sm">
                 <span class="tape blog-card__tape" aria-hidden="true"></span>
                 <p class="meta">Apoyo directo</p>
                 <h2 class="blog-card__title">Una taza mantiene encendida la mesa de trabajo.</h2>
@@ -313,7 +322,7 @@ const countLabel = (n: number, one: string, many: string) =>
     if (controls && list) {
       const rows = [...list.querySelectorAll<HTMLLIElement>(":scope > li")]
       const filters = [...document.querySelectorAll<HTMLButtonElement>("[data-tag]")]
-      const quickTags = [...document.querySelectorAll<HTMLAnchorElement>("[data-quick-tag]")]
+      const quickTags = [...document.querySelectorAll<HTMLElement>("[data-quick-tag]")]
       const search = document.getElementById("blog-search") as HTMLInputElement | null
       const count = document.getElementById("blog-count")
       const empty = document.getElementById("blog-empty")
