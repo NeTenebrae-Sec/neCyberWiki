@@ -224,7 +224,7 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 
   .post-crumb-bar {
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg-card) 35%, var(--bg-page));
+    background: color-mix(in srgb, var(--bg-card) 35%, var(--bg));
   }
 
   .post-crumb-bar__inner {
@@ -282,11 +282,7 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
         color-mix(in srgb, var(--ink-muted) 16%, transparent) 1px,
         transparent 1px
       ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--bg-card) 55%, var(--bg-page)),
-        var(--bg-page)
-      );
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 55%, var(--bg)), var(--bg));
     background-size:
       20px 20px,
       auto;
@@ -339,10 +335,10 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 
   .post-head__title {
     margin: 0;
-    max-width: 18ch;
-    font-size: clamp(2.2rem, 5.2vw, 4.25rem);
-    line-height: 0.96;
-    letter-spacing: -0.045em;
+    max-width: 24ch;
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
 
@@ -381,7 +377,7 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
     padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--bg-card) 86%, var(--bg-page));
+    background: color-mix(in srgb, var(--bg-card) 86%, var(--bg));
     box-shadow: var(--shadow-paper);
     align-self: start;
   }
@@ -566,7 +562,7 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
     padding: 1.25rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: color-mix(in srgb, var(--bg-card) 86%, var(--bg-page));
+    background: color-mix(in srgb, var(--bg-card) 86%, var(--bg));
   }
 
   .post-support__eyebrow .meta {
@@ -695,7 +691,9 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
 
   .post-prose h2::before {
     content: counter(post-section, decimal-leading-zero) " / ";
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
     margin-bottom: 0.55rem;
     color: var(--accent);
     font-family: var(--font-mono);
@@ -704,19 +702,16 @@ const tocItems = headings.filter((heading) => heading.depth === 2 || heading.dep
     letter-spacing: 0.12em;
     text-transform: uppercase;
     line-height: 1.4;
+    white-space: nowrap;
   }
 
-  .post-prose > p:first-of-type::first-letter {
-    float: left;
-    margin: 0.08em 0.12em 0 0;
-    color: var(--accent);
-    font-family: var(--font-display);
-    font-size: 3.4em;
-    font-weight: 650;
-    line-height: 0.78;
-    font-variation-settings:
-      "SOFT" 60,
-      "WONK" 1;
+  .post-prose h2::after {
+    content: "";
+    display: block;
+    height: 1px;
+    margin-top: 0.65rem;
+    background: var(--line);
+    width: 100%;
   }
 
   .post-foot {
