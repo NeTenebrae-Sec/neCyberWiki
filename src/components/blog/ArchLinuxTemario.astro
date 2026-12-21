@@ -401,10 +401,10 @@
     heading.after(root)
   }
   if (root) {
-    const tabs = root.querySelectorAll(".route-tab")
-    const lessons = root.querySelectorAll(".lesson-row")
-    const dividers = root.querySelectorAll(".route-divider")
-    const counter = root.querySelector("#lesson-counter")
+    const tabs = root.querySelectorAll<HTMLButtonElement>(".route-tab")
+    const lessons = root.querySelectorAll<HTMLElement>(".lesson-row")
+    const dividers = root.querySelectorAll<HTMLElement>(".route-divider")
+    const counter = root.querySelector<HTMLElement>("#lesson-counter")
 
     tabs.forEach((tab) => {
       tab.addEventListener("click", () => {
