@@ -1,0 +1,740 @@
+---
+// Temario interactivo del post "Curso de Arch Linux: rutas, temario y estado".
+// Datos mantenidos a mano para coincidir con el contenido publicado del post.
+---
+
+<div class="arch-temario" data-arch-temario>
+  <div class="arch-temario__head">
+    <div class="arch-temario__title-row">
+      <p class="arch-temario__kicker">Filtrar por ruta</p>
+      <span id="lesson-counter" class="arch-temario__count" aria-live="polite">
+        22 lecciones
+      </span>
+    </div>
+
+    <div role="tablist" aria-label="Filtrar temario por ruta" class="arch-temario__tabs">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-route="all"
+        class="route-tab is-active"
+      >
+        Todas (22)
+      </button>
+      <button type="button" role="tab" aria-selected="false" data-route="easy" class="route-tab">
+        Ruta Fácil (archinstall)
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-route="advanced"
+        class="route-tab"
+      >
+        Ruta Avanzada (manual)
+      </button>
+    </div>
+  </div>
+
+  <div class="arch-modules">
+    <section class="arch-module chamfer-card-sm" aria-labelledby="modulo-1-title">
+      <header class="arch-module__head">
+        <div>
+          <span class="arch-module__eyebrow">Módulo 01</span>
+          <h3 id="modulo-1-title" class="arch-module__title">
+            Preparación
+          </h3>
+          <p class="arch-module__desc">
+            Entender qué es Arch y preparar ISO, medio de arranque, firmware y disco.
+          </p>
+        </div>
+        <span class="arch-module__count">07 lecciones</span>
+      </header>
+      <div class="arch-lesson-list">
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">1.1</span>
+              <span class="lesson-row__title">Qué es Arch Linux</span>
+            </div>
+            <p class="lesson-row__desc">
+              Historia, KISS, modularidad, rolling release y para quién es.
+            </p>
+          </div>
+          <span class="lesson-status lesson-status--done">
+            <span class="lesson-status__dot" aria-hidden="true"></span>Publicada · 2026-11-19
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">1.2</span>
+              <span class="lesson-row__title">Descargar y verificar la ISO</span>
+            </div>
+            <p class="lesson-row__desc">Imagen oficial en archlinux.org y SHA256.</p>
+          </div>
+          <span class="lesson-status lesson-status--next">
+            <span class="lesson-status__dot" aria-hidden="true"></span>Próxima
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">1.3</span>
+              <span class="lesson-row__title">Crear el USB de instalación</span>
+              <span class="lesson-tag">Hardware</span>
+            </div>
+            <p class="lesson-row__desc">USB GPT/UEFI sin borrar el disco equivocado.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">1.4</span>
+              <span class="lesson-row__title">Crear la máquina virtual</span>
+              <span class="lesson-tag">VM</span>
+            </div>
+            <p class="lesson-row__desc">UEFI, 4 GB de RAM y 20 GB para practicar sin riesgo.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">1.5</span>
+              <span class="lesson-row__title">BIOS/UEFI, GPT y Secure Boot</span>
+              <span class="lesson-tag">Hardware</span>
+            </div>
+            <p class="lesson-row__desc">Modo UEFI + GPT, Secure Boot fuera y arranque USB.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">1.6</span>
+              <span class="lesson-row__title">Dual boot: preparar Windows</span>
+              <span class="lesson-tag">Dual boot</span>
+            </div>
+            <p class="lesson-row__desc">Fast Startup, BitLocker, backup y espacio libre.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">1.7</span>
+              <span class="lesson-row__title">Archiso: terminal, teclado y red</span>
+            </div>
+            <p class="lesson-row__desc">
+              Teclado español, <code>iwctl</code> y SSH opcional.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-module chamfer-card-sm" aria-labelledby="modulo-2-title">
+      <header class="arch-module__head">
+        <div>
+          <span class="arch-module__eyebrow">Módulo 02</span>
+          <h3 id="modulo-2-title" class="arch-module__title">
+            Instalación
+          </h3>
+          <p class="arch-module__desc">
+            Instalar el sistema base y el escritorio por la ruta elegida, incluido dual boot.
+          </p>
+        </div>
+        <span class="arch-module__count">09 lecciones</span>
+      </header>
+      <div class="arch-lesson-list">
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">2.1</span>
+              <span class="lesson-row__title">El disco: GPT, ESP y decisiones</span>
+            </div>
+            <p class="lesson-row__desc">Identificar disco, GPT, ESP, raíz y ruta.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+
+        <div data-routes="all easy" class="route-divider">
+          <span class="route-divider__label">Ruta fácil (archinstall)</span>
+          <span class="route-divider__range">2.2 — 2.4</span>
+        </div>
+
+        <div data-routes="all easy" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-signal">2.2</span>
+              <span class="lesson-row__title">archinstall: disco y sistema base</span>
+            </div>
+            <p class="lesson-row__desc">
+              Disco, bootloader, hostname y usuarios (sin escribir aún).
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-signal">2.3</span>
+              <span class="lesson-row__title">archinstall: escritorio y perfil</span>
+            </div>
+            <p class="lesson-row__desc">
+              GNOME, PipeWire, NetworkManager, zona horaria, kernel e instalación.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-signal">2.4</span>
+              <span class="lesson-row__title">Dual boot con archinstall</span>
+              <span class="lesson-tag">Dual boot</span>
+            </div>
+            <p class="lesson-row__desc">Compartir ESP con Windows sin formatearla.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+
+        <div data-routes="all advanced" class="route-divider">
+          <span class="route-divider__label is-accent">Ruta avanzada (a mano)</span>
+          <span class="route-divider__range">2.5 — 2.9</span>
+        </div>
+
+        <div data-routes="all advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">2.5</span>
+              <span class="lesson-row__title">Particionado manual</span>
+            </div>
+            <p class="lesson-row__desc">Esquema GPT, ESP, raíz, formato y montajes.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">2.6</span>
+              <span class="lesson-row__title">Sistema base manual</span>
+            </div>
+            <p class="lesson-row__desc">
+              <code>pacstrap</code>, <code>fstab</code>, <code>chroot</code>, locale, timezone,
+              usuarios, <code>sudo</code> y red.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">2.7</span>
+              <span class="lesson-row__title">Bootloader manual</span>
+            </div>
+            <p class="lesson-row__desc">GRUB en la ESP y configuración de arranque.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">2.8</span>
+              <span class="lesson-row__title">Dual boot manual</span>
+              <span class="lesson-tag">Dual boot</span>
+            </div>
+            <p class="lesson-row__desc">Detección de Windows en GRUB sin romper su arranque.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num is-accent">2.9</span>
+              <span class="lesson-row__title">Escritorio manual: BSPWM</span>
+            </div>
+            <p class="lesson-row__desc">
+              BSPWM sobre X11, drivers, audio, red, LightDM y atajos base.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-module chamfer-card-sm" aria-labelledby="modulo-3-title">
+      <header class="arch-module__head">
+        <div>
+          <span class="arch-module__eyebrow">Módulo 03</span>
+          <h3 id="modulo-3-title" class="arch-module__title">
+            Configuración
+          </h3>
+          <p class="arch-module__desc">Dejar el sistema actualizado, seguro y mantenible.</p>
+        </div>
+        <span class="arch-module__count">06 lecciones</span>
+      </header>
+      <div class="arch-lesson-list">
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.1</span>
+              <span class="lesson-row__title">Primer arranque y update</span>
+            </div>
+            <p class="lesson-row__desc">
+              Primer update con <code>pacman</code> y chequeo de red, audio y drivers.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.2</span>
+              <span class="lesson-row__title">Pacman: instalar, buscar y mantener</span>
+            </div>
+            <p class="lesson-row__desc">Gestión sin actualizaciones parciales.</p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.3</span>
+              <span class="lesson-row__title">AUR y paru</span>
+            </div>
+            <p class="lesson-row__desc">
+              Qué es el AUR, flujo con <code>paru</code> y lectura de <code>PKGBUILD</code>.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.4</span>
+              <span class="lesson-row__title">ZRAM y mantenimiento</span>
+            </div>
+            <p class="lesson-row__desc">
+              Swap en RAM, <code>swappiness=150</code> y rutina ligera.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.5</span>
+              <span class="lesson-row__title">UFW y DNS</span>
+            </div>
+            <p class="lesson-row__desc">
+              Firewall sensato con UFW y DNS pública en NetworkManager.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+        <div data-routes="all easy advanced" class="lesson-row">
+          <div class="lesson-row__main">
+            <div class="lesson-row__title-line">
+              <span class="lesson-row__num">3.6</span>
+              <span class="lesson-row__title">HOME, dotfiles y backups + checklist</span>
+            </div>
+            <p class="lesson-row__desc">
+              Configuración en <code>HOME</code>, dotfiles, respaldos útiles y cierre.
+            </p>
+          </div>
+          <span class="lesson-status">
+            <span class="lesson-status__dot" aria-hidden="true"></span>En construcción
+          </span>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector("[data-arch-temario]")
+  const heading = document.getElementById("temario")
+  if (root && heading && root.previousElementSibling !== heading) {
+    heading.after(root)
+  }
+  if (root) {
+    const tabs = root.querySelectorAll(".route-tab")
+    const lessons = root.querySelectorAll(".lesson-row")
+    const dividers = root.querySelectorAll(".route-divider")
+    const counter = root.querySelector("#lesson-counter")
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const route = tab.dataset.route || "all"
+        tabs.forEach((t) => {
+          const active = t === tab
+          t.setAttribute("aria-selected", active ? "true" : "false")
+          t.classList.toggle("is-active", active)
+        })
+        let count = 0
+        lessons.forEach((row) => {
+          const routes = (row.dataset.routes || "").split(" ")
+          const show = routes.includes(route)
+          row.toggleAttribute("hidden", !show)
+          if (show) count += 1
+        })
+        dividers.forEach((div) => {
+          const routes = (div.dataset.routes || "").split(" ")
+          div.toggleAttribute("hidden", !routes.includes(route))
+        })
+        if (counter) counter.textContent = count + " lecciones"
+      })
+    })
+  }
+</script>
+
+<style>
+  .arch-temario {
+    margin-top: 1rem;
+    padding-top: 0.25rem;
+  }
+
+  .arch-temario__head {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arch-temario__title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .arch-temario__kicker {
+    margin: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .arch-temario__count {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .arch-temario__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .route-tab {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+
+  .route-tab:hover {
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .route-tab.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .route-tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .arch-modules {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .arch-module {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-card);
+    overflow: clip;
+  }
+
+  .chamfer-card-sm {
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  .chamfer-card-sm::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      225deg,
+      transparent 9px,
+      var(--line) 9px,
+      var(--line) 10.5px,
+      transparent 10.5px
+    );
+  }
+
+  .arch-module__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-sunken) 45%, transparent);
+  }
+
+  .arch-module__eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .arch-module__title {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .arch-module__desc {
+    margin: 0.45rem 0 0;
+    color: var(--ink-dim);
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+  .arch-module__count {
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+
+  .arch-lesson-list > :not([hidden]) ~ :not([hidden]) {
+    border-top: 1px solid var(--line);
+  }
+
+  .lesson-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .lesson-row[hidden],
+  .route-divider[hidden] {
+    display: none !important;
+  }
+  .lesson-row__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .lesson-row__title-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem 0.6rem;
+  }
+  .lesson-row__num {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .lesson-row__num.is-accent {
+    color: var(--accent);
+  }
+  .lesson-row__num.is-signal {
+    color: var(--signal);
+  }
+  .lesson-row__title {
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .lesson-row__desc {
+    margin: 0;
+    color: var(--ink-dim);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+  .lesson-row__desc code,
+  .arch-temario code {
+    padding: 0.08rem 0.3rem;
+    border-radius: 4px;
+    background: var(--bg-sunken);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+  }
+
+  .lesson-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-sunken);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .lesson-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-shrink: 0;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-sunken);
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .lesson-status__dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 999px;
+    background: var(--ink-muted);
+    flex-shrink: 0;
+  }
+  .lesson-status--done {
+    border-color: color-mix(in srgb, var(--signal) 28%, var(--line));
+    background: color-mix(in srgb, var(--signal) 10%, transparent);
+    color: var(--signal);
+  }
+  .lesson-status--done .lesson-status__dot {
+    background: var(--signal);
+  }
+  .lesson-status--next {
+    border-color: color-mix(in srgb, var(--accent) 28%, var(--line));
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+    color: var(--accent);
+  }
+  .lesson-status--next .lesson-status__dot {
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+
+  .route-divider {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 1.25rem;
+    background: color-mix(in srgb, var(--bg-sunken) 65%, transparent);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .route-divider__label {
+    color: var(--signal);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .route-divider__label.is-accent {
+    color: var(--accent);
+  }
+  .route-divider__range {
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 700px) {
+    .lesson-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .arch-module__head {
+      flex-direction: column;
+    }
+  }
+</style>
