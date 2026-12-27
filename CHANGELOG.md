@@ -4,6 +4,23 @@ Todos los cambios notables de este proyecto se documentan en este archivo. El
 formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.7] - 2026-12-27
+
+### Added
+
+- Publica la lección 1.2 de «Cómo instalar Arch Linux» (`descargar-verificar-iso`): descarga oficial, verificación de integridad con SHA-256/BLAKE2b y validación de firma PGP con GnuPG/Kleopatra en Windows, Linux y macOS, con metadatos reales de video y capítulos.
+- Añade capturas de la página oficial de Arch y capturas de terminal ilustrativas para los pasos de `sha256sum` y `gpg --verify`.
+- Añade un plugin rehype para abrir enlaces externos del contenido Markdown en una pestaña nueva con `rel="noopener noreferrer"`.
+
+### Changed
+
+- Reestructura la lección 1.2 para dejar un índice navegable (H1/H2/H3), deduplicar explicaciones de flags y compactar las secciones de hash, firma PGP e instalación de GnuPG.
+- Actualiza la versión del proyecto a `1.1.7` en `package.json`, `package-lock.json` y `README.md`.
+
+### Fixed
+
+- Corrige enlaces externos en plantillas que no abrían en pestaña nueva (`BaseLayout` Ko-fi y `404` issue).
+
 ## [1.1.6] - 2026-12-14
 
 ### Changed
