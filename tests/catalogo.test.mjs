@@ -124,7 +124,10 @@ test("Arch Linux publica 22 clases adaptables: esquema, rutas y estados", async 
   const lecciones = []
   // Solo las lecciones con video ya publicado declaran `video` y `duracion`.
   // El resto debe seguir vacío: aquí no se inventan videos ni duraciones.
-  const videosPublicados = new Map([["1.1", "TmrI9On7cVY"]])
+  const videosPublicados = new Map([
+    ["1.1", "TmrI9On7cVY"],
+    ["1.2", "svTbKlQrDYA"],
+  ])
 
   for (const file of files) {
     const fm = await frontmatter(file)
@@ -171,8 +174,8 @@ test("Arch Linux publica 22 clases adaptables: esquema, rutas y estados", async 
   assert.equal(numeros.size, 22)
 
   const porNumero = new Map(lecciones.map((l) => [l.numero, l]))
-  assert.equal(lecciones.filter((l) => l.estado === "publicada").length, 1)
-  assert.equal(lecciones.filter((l) => l.estado === "en-construccion").length, 21)
+  assert.equal(lecciones.filter((l) => l.estado === "publicada").length, 2)
+  assert.equal(lecciones.filter((l) => l.estado === "en-construccion").length, 20)
 
   // Rutas adaptables: conteos, IDs existentes, sin duplicados, VM sin hardware/dualboot,
   // dual boot con 2.4 antes de 2.3 y 2.8 antes de 2.9.

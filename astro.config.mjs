@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config"
 import tailwindcss from "@tailwindcss/vite"
+import rehypeExternalLinks from "./src/lib/rehype-external-links.mjs"
 import rehypeLazyImages from "./src/lib/rehype-lazy-images.mjs"
 import { DEFAULT_BASE, SITE_URL } from "./site.config.mjs"
 
@@ -56,7 +57,7 @@ export default defineConfig({
     "/certificados/verificar": withBase("/cursos/"),
   },
   markdown: {
-    rehypePlugins: [rehypeLazyImages],
+    rehypePlugins: [rehypeLazyImages, rehypeExternalLinks],
   },
   vite: {
     plugins: [tailwindcss()],
