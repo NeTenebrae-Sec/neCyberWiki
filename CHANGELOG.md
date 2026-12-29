@@ -4,6 +4,22 @@ Todos los cambios notables de este proyecto se documentan en este archivo. El
 formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el
 proyecto adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.7-2] - 2026-12-28
+
+### Added
+
+- Añade capturas del flujo de verificación en Windows (hash con `certutil`, huella PGP, verificación con `gpg` en PowerShell, importación y resultado en Kleopatra, ejemplo de certificación de llave).
+- Añade notas de alcance sobre PGP/OpenPGP y sobre la certificación de llaves en Kleopatra.
+
+### Changed
+
+- Ajusta la lección 1.2 para centrar el flujo de verificación en Windows y aclarar los pasos de hash y firma.
+- Actualiza la versión del proyecto a `1.1.7-2` en `package.json`, `package-lock.json` y `README.md`.
+
+### Fixed
+
+- Corrige el espaciado de encabezados `h4/h5/h6` en el contenido de lecciones (`.leccion`) y normaliza los selectores de encabezados en `.prose`.
+
 ## [1.1.7] - 2026-12-27
 
 ### Added
