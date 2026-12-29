@@ -394,14 +394,16 @@ kbd {
   margin-top: 1.1em;
 }
 
-.prose h2,
-.prose h3,
-.prose h4 {
+.prose > h2,
+.prose > h3,
+.prose > h4,
+.prose > h5,
+.prose > h6 {
   color: var(--ink);
   scroll-margin-top: var(--header-offset);
 }
 
-.prose h2 {
+.prose > h2 {
   margin-top: 2.8em;
   padding-top: 1.1rem;
   border-top: 1px solid var(--line);
@@ -409,20 +411,37 @@ kbd {
   letter-spacing: -0.03em;
 }
 
-.prose h3 {
+.prose > h3 {
   margin-top: 2.1em;
   font-size: 1.3rem;
   letter-spacing: -0.02em;
 }
 
-.prose h4 {
+.prose > h4 {
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.prose > h5 {
   margin-top: 1.8em;
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+  margin-bottom: 0.5em;
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  color: var(--ink-dim);
+}
+
+.prose > h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.4em;
+  font-size: 0.9rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--ink-dim);
 }
 
 .prose p,
@@ -569,6 +588,27 @@ kbd {
   margin-top: 2rem;
   font-size: 1.25rem;
   color: var(--ink);
+  scroll-margin-top: var(--header-offset);
+}
+
+.leccion h4 {
+  margin-top: 1.6rem;
+  font-size: 1.08rem;
+  color: var(--ink);
+  scroll-margin-top: var(--header-offset);
+}
+
+.leccion h5 {
+  margin-top: 1.3rem;
+  font-size: 0.98rem;
+  color: var(--ink-dim);
+  scroll-margin-top: var(--header-offset);
+}
+
+.leccion h6 {
+  margin-top: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--ink-dim);
   scroll-margin-top: var(--header-offset);
 }
 

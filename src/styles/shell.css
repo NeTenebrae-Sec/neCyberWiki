@@ -4,16 +4,12 @@
 
 /* --- Header -------------------------------------------------------------- */
 
-.site-main {
-  padding-top: var(--header-offset);
-}
-
-/* Barra rectangular: ancla full-width al top, contenido centrado en container. */
+/* Barra rectangular: sticky al top, contenido centrado en container. */
 .site-header {
-  position: fixed;
-  inset: 0 0 auto;
+  position: sticky;
+  top: 0;
   z-index: var(--z-header);
-  height: var(--header-h);
+  min-height: var(--header-h);
   border-bottom: 1px solid var(--line);
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(12px) saturate(115%);
