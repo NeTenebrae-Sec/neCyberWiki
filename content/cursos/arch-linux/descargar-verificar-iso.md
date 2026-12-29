@@ -421,6 +421,12 @@ Si Kleopatra informa de que la firma es válida, el archivo coincide con la llav
 importada. Que esa llave sea la auténtica depende de la huella: compárala
 siempre con la página de Arch.
 
+Si te aparece el aviso de confianza, podés certificar la llave en Kleopatra para
+quitarlo. Ese proceso da para otro video; por ahora basta con que la firma sea
+válida y la huella coincida con la oficial.
+
+![Ejemplo de certificación de llave en Kleopatra](/cursos/arch-linux/arch-kleopatra-certify-key.webp)
+
 ## Lista de comprobación final
 
 Antes de crear el USB o montar la ISO en una máquina virtual, confirma esto:
